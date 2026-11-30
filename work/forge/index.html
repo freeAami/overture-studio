@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A fictional strength gym in Austin, designed by Overture.">
+<title>Forge Strength Club | Austin, TX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23272529'/%3E%3Cpath d='M8 7h17v4H13v4h9v4h-9v6H8Z' fill='%23FF5A4E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+:root{--charcoal:#272529;--deck:#302D32;--coral:#FF5A4E;--chalk:#F6F2EF;--muted:#D4CBD0;--line:#615961}
+body{background:var(--charcoal);color:var(--chalk);font:400 16px/1.6 "Anybody",system-ui,sans-serif}
+.wrap{width:min(1320px,91vw);margin-inline:auto}
+.demo-bar{position:fixed;inset:auto 12px 12px auto;z-index:90;padding:8px 13px;background:var(--charcoal);color:var(--chalk);border:1px solid #9B898F;border-radius:99px;text-decoration:none;font-size:12px;font-weight:600}
+.demo-bar:hover{background:var(--coral);color:var(--charcoal)}
+header{display:flex;min-height:82px;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-style:italic;font-size:27px;line-height:1;letter-spacing:-.07em;text-transform:uppercase}
+.logo svg{width:26px;color:var(--coral)}
+.logo small{display:block;color:var(--muted);font-size:9px;font-style:normal;font-weight:650;letter-spacing:.17em;margin-top:5px}
+.nav ul{display:flex;gap:clamp(18px,3.4vw,50px)}
+.nav a{text-decoration:none;font-size:14px;font-weight:650}
+.nav a:hover{color:var(--coral)}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;min-height:47px;background:var(--coral);color:var(--charcoal);border:1px solid transparent;text-decoration:none;font-size:14px;font-weight:750;line-height:1.2}
+.button:hover{background:#FFA098}
+.button:focus-visible{outline-color:var(--chalk)}
+.button.ghost{background:transparent;color:var(--chalk);border-color:#81757D}
+.button.ghost:hover{border-color:var(--chalk)}
+.hero{background:#201E22;position:relative;isolation:isolate;border:1px solid var(--line);overflow:clip}
+.hero-inner{min-height:min(700px,78svh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:10px;padding:clamp(30px,5.5vw,85px)}
+.hero-copy{position:relative;z-index:2}
+.location{display:flex;align-items:center;gap:12px;margin-bottom:25px;font-size:13px;font-weight:650;letter-spacing:.04em}
+.location::before{content:"";width:31px;height:8px;background:repeating-linear-gradient(115deg,var(--coral) 0 4px,transparent 4px 8px)}
+h1,h2,h3{font-weight:850;letter-spacing:-.07em;line-height:1}
+h1{font-size:clamp(62px,9.6vw,146px);line-height:.91}
+h1 span{display:block;white-space:nowrap}
+.power-word{color:var(--coral);font-stretch:100%;width:max-content}
+.hero p.lede{max-width:33ch;margin:27px 0 26px;color:var(--muted);font-size:clamp(16px,1.35vw,19px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero figure{position:relative;min-width:0;margin-inline:-45px;align-self:stretch;display:flex;align-items:center}
+.hero figure svg{width:100%;overflow:visible}
+.hero figure::before{content:"";position:absolute;inset:12% -1%;background:radial-gradient(ellipse,#A43E392b,transparent 67%);z-index:-1}
+.stamp{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.stamp strong{color:var(--coral);font-weight:700}
+.section{padding-block:clamp(65px,9vw,125px)}
+h2{font-size:clamp(52px,7.2vw,108px)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:23px;margin-bottom:30px}
+.section-head p{color:var(--muted);max-width:34ch}
+.schedule-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--coral);border-left:1px solid var(--line)}
+.schedule-grid article{border:1px solid var(--line);border-top:0;border-left:0;padding:18px clamp(11px,2vw,25px) 22px}
+.schedule-grid h3{font-size:clamp(20px,2.2vw,31px);letter-spacing:-.045em;margin-bottom:13px}
+.schedule-grid li{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:14px}
+.schedule-grid time{display:block;color:var(--coral);font-weight:650;font-size:12px;margin-bottom:4px}
+.hours{margin-top:17px;color:var(--muted);font-size:14px}
+.membership{color:var(--charcoal);background:var(--coral)}
+.membership .section-head p{color:inherit}
+.switch{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;padding:0;border:0;min-width:0}
+.switch legend{padding:0;margin-bottom:8px;font-size:13px;font-weight:750}
+.switch label{position:relative;cursor:pointer}
+.switch label span{display:block;padding:9px 13px;border:1px solid #83312F;color:var(--charcoal);font-size:14px;font-weight:750}
+.switch input:checked+span{color:var(--chalk);background:var(--charcoal);border-color:var(--charcoal)}
+.switch input:focus-visible+span{outline:3px solid var(--charcoal);outline-offset:3px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.offer{border:1px solid #83312F;padding:clamp(22px,3vw,41px);display:flex;flex-direction:column;align-items:start}
+.offer.coached{background:var(--charcoal);color:var(--chalk);border-color:var(--charcoal)}
+.offer h3{font-size:clamp(34px,4vw,56px)}
+.offer p{max-width:38ch;margin:13px 0 19px}
+.offer .price-line{display:flex;align-items:baseline;gap:8px;margin-top:auto;margin-bottom:16px}
+.offer .price{font-size:clamp(34px,5.2vw,78px);line-height:1;font-weight:850;letter-spacing:-.08em}
+.offer:not(.coached) .button{background:var(--charcoal);color:var(--chalk)}
+.offer:not(.coached) .button:hover{background:#49333A}
+.offer:not(.coached) .button:focus-visible{outline-color:var(--charcoal)}
+.visit{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:28px}
+.visit p{max-width:36ch;color:var(--muted);margin-top:20px}
+address{font-style:normal;border-left:3px solid var(--coral);padding-left:20px}
+address a{display:inline-block;margin-top:9px}
+footer{border-top:1px solid var(--line);padding:26px 0 72px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){
+  .nav{display:none}
+  .hero-inner{min-height:0;padding:40px 24px}
+  .hero figure{margin-inline:-30px -20px}
+  .section-head,.visit{align-items:start;flex-direction:column}
+  .schedule-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  header{min-height:69px}
+  header .button,.hero .button{padding-inline:13px;font-size:13px}
+  .hero-inner{grid-template-columns:1fr;padding:26px 15px 13px;gap:7px}
+  .location{margin-bottom:17px;font-size:12px}
+  h1{font-size:clamp(42px,13vw,71px)}
+  .hero p.lede{margin:18px 0 18px}
+  .hero figure{width:min(100%,365px);max-height:310px;justify-self:center;margin:0}
+  .stamp{font-size:10px}
+  .schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .schedule-grid article:last-child{grid-column:1/-1}
+  .offers,.visit{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<header class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 33 31" aria-hidden="true"><path fill="currentColor" d="M7 1h25l-3 6H13l-2 5h14l-3 6H9L5 30H0Z"/></svg><span>Forge<small>Strength Club</small></span></a>
+  <nav class="nav" aria-label="Main"><ul role="list"><li><a href="#schedule">Schedule</a></li><li><a href="#membership">Membership</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+  <a class="button" href="#visit" data-magnetic>Claim a day pass</a>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="location">East Austin, TX</p>
+          <h1 data-reveal="up" data-load><span>Get</span><span class="power-word">strong.</span></h1>
+          <p class="lede" data-reveal="up" data-load data-reveal-delay=".22">Eight racks, room to lift, and coaches who teach the basics. Bring your own program or train with us.</p>
+          <div class="actions" data-reveal="up" data-load data-reveal-delay=".36"><a class="button" href="#visit" data-magnetic>Claim a $15 day pass</a><a class="button ghost" href="#schedule">See class times</a></div>
+        </div>
+        <figure aria-hidden="true" data-reveal="scale" data-load>
+          <svg viewBox="0 0 600 520">
+            <defs>
+              <linearGradient id="iron" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FF9C83"/><stop offset=".37" stop-color="#FF5A4E"/><stop offset=".8" stop-color="#D73632"/><stop offset="1" stop-color="#F25749"/></linearGradient>
+              <linearGradient id="edge" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#813638"/><stop offset="1" stop-color="#3E2229"/></linearGradient>
+              <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#FF8E7E" opacity=".23"/></pattern>
+            </defs>
+            <path d="M86 26h462v448H86Z" fill="url(#dots)"/>
+            <g fill="none" stroke="#CA746D" stroke-opacity=".53">
+              <circle cx="321" cy="244" r="201" stroke-dasharray="2 7"/><circle cx="321" cy="244" r="183"/>
+              <path d="M321 21v446m-223-223h446M101 93V53h40m374 0h40v40m0 310v40h-40m-374 0h-40v-40"/>
+            </g>
+            <g transform="translate(308 251) rotate(-29)">
+              <ellipse cx="25" cy="129" rx="238" ry="37" fill="#100D12" opacity=".38"/>
+              <path d="M-256-14h511v28h-511q-14 0-14-14t14-14Z" fill="#958489" stroke="#2C2228" stroke-width="4"/>
+              <path d="M-249-8h498m-498 8h498m-498 8h498" stroke="#D8C9CD" stroke-width="1.5" opacity=".65"/>
+              <g stroke="#462329" stroke-width="3">
+                <path d="M-177-119h29c35 0 56 58 56 119s-21 119-56 119h-29Z M167-119h29c35 0 56 58 56 119s-21 119-56 119h-29Z" fill="url(#edge)"/>
+                <ellipse cx="-177" cy="0" rx="57" ry="119" fill="url(#iron)"/>
+                <ellipse cx="167" cy="0" rx="57" ry="119" fill="url(#iron)"/>
+              </g>
+              <g fill="none" stroke="#792E31" stroke-width="2">
+                <ellipse cx="-177" cy="0" rx="45" ry="102"/><ellipse cx="167" cy="0" rx="45" ry="102"/>
+                <ellipse cx="-177" cy="0" rx="24" ry="48"/><ellipse cx="167" cy="0" rx="24" ry="48"/>
+              </g>
+              <g fill="#36282F" stroke="#ACA0A2" stroke-width="2"><ellipse cx="-177" cy="0" rx="10" ry="24"/><ellipse cx="167" cy="0" rx="10" ry="24"/></g>
+              <g fill="#50282B" font-family="Anybody,sans-serif" font-size="16" font-weight="850"><text x="-191" y="-66">45</text><text x="154" y="-66">45</text><text x="-188" y="80">LB</text><text x="155" y="80">LB</text></g>
+            </g>
+            <g fill="#FF9388" font-family="Anybody,sans-serif" font-size="12" font-weight="650" letter-spacing="2"><text x="103" y="31">BARBELL CLUB</text><text x="555" y="472" text-anchor="end">STANDARD PLATE / 45 LB</text></g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+    <div class="stamp"><strong>Strength training · Open gym</strong><span>Mon–Fri 6am–9pm · Sat–Sun 8am–2pm</span></div>
+  </div>
+  <section class="wrap section" id="schedule">
+    <div class="section-head"><h2 data-split="lines">Train this week.</h2><p>Coach-led sessions run 45 minutes. Book a spot at the desk; open gym runs alongside classes.</p></div>
+    <div class="schedule-grid">
+      <article><h3>Monday</h3><ul role="list"><li><time datetime="06:30">6:30am</time>Barbell Basics</li><li><time datetime="18:00">6pm</time>Squat &amp; Pull</li></ul></article>
+      <article><h3>Tuesday</h3><ul role="list"><li><time datetime="07:00">7am</time>Full-Body Strength</li><li><time datetime="18:00">6pm</time>Bench &amp; Press</li></ul></article>
+      <article><h3>Wednesday</h3><ul role="list"><li><time datetime="06:30">6:30am</time>Barbell Basics</li><li><time datetime="18:00">6pm</time>Deadlift Lab</li></ul></article>
+      <article><h3>Thursday</h3><ul role="list"><li><time datetime="07:00">7am</time>Full-Body Strength</li><li><time datetime="18:00">6pm</time>Squat &amp; Pull</li></ul></article>
+      <article><h3>Saturday</h3><ul role="list"><li><time datetime="09:00">9am</time>Barbell Basics</li><li><time datetime="10:30">10:30am</time>Bench &amp; Press</li></ul></article>
+    </div>
+    <p class="hours">Friday and Sunday: open gym only.</p>
+  </section>
+  <section class="section membership" id="membership"><div class="wrap">
+    <div class="section-head"><h2 data-split="lines">Choose your plan.</h2><p>Pay monthly with no long-term contract, or pay for a year up front at a lower rate.</p></div>
+    <fieldset class="switch"><legend>Billing period</legend>
+      <label><input class="sr-only" type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+      <label><input class="sr-only" type="radio" name="billing" value="annual"><span>Annual</span></label>
+    </fieldset>
+    <div class="offers">
+      <article class="offer"><h3>Open Gym</h3><p>Any open hours, all eight racks, plus a 30-minute equipment orientation.</p><p class="price-line" aria-live="polite"><strong class="price" data-monthly="59" data-annual="590">$59</strong><span class="period">per month</span></p><a class="button" href="#visit">Visit the gym</a></article>
+      <article class="offer coached"><h3>Coached</h3><p>Open gym access, unlimited group sessions and a monthly check-in with a coach.</p><p class="price-line" aria-live="polite"><strong class="price" data-monthly="119" data-annual="1190">$119</strong><span class="period">per month</span></p><a class="button" href="#visit">Talk to a coach</a></article>
+    </div>
+  </div></section>
+  <section class="wrap section visit" id="visit">
+    <div><h2 data-split="lines">Come lift with us.</h2><p>A $15 day pass gets you open gym access for one day. Buy it at the front desk. Bring closed-toe shoes and a water bottle.</p></div>
+    <address>2408 E. Cesar Chavez Street<br>Austin, TX 78702<br><a href="tel:+15125550157">(512) 555-0157</a></address>
+  </section>
+</main>
+<footer><div class="wrap"><span>Forge Strength Club is a fictional gym. Demo site by Overture.</span><a href="/">Overture Studio</a></div></footer>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+<script>
+const prices=[...document.querySelectorAll('.price')].map(price=>({price,period:price.nextElementSibling}));
+const billing=document.querySelector('.switch');
+const formatPrice=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+billing.addEventListener('change',({target})=>{
+  for(const {price,period} of prices){
+    price.textContent=formatPrice.format(price.dataset[target.value]);
+    period.textContent=target.value==='annual'?'per year':'per month';
+  }
+});
+Kit.ready((gsap,K)=>{
+  if(K.reduce||!gsap)return;
+  const word=document.querySelector('.power-word');
+  const width={value:100};
+  const shift=gsap.quickTo(width,'value',{duration:.32,ease:'power3.out',onUpdate:()=>{word.style.fontStretch=width.value+'%';}});
+  const settle=gsap.delayedCall(.16,()=>shift(100)).pause();
+  ScrollTrigger.create({start:0,end:'max',onUpdate(trigger){
+    const velocity=trigger.getVelocity();
+    shift(gsap.utils.clamp(50,150,100+velocity/40));
+    settle.restart(true);
+  }});
+});
+</script>
+</body>
+</html>
