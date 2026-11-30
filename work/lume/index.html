@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osteria Lume — Demo site by Overture</title>
+<meta name="description" content="Demo website for a fictional Italian restaurant, designed and built by Overture.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D9442B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+:root{--olive:#26311A;--olive2:#35432A;--tomato:#D9442B;--saffron:#F2A71B;--linen:#F1EEE8;--ink:#1D2213;--disp:"Gloock",Georgia,serif;--body:"Work Sans",system-ui,sans-serif}
+body{background:var(--olive);color:var(--linen);font-family:var(--body);font-size:17px;line-height:1.6}
+.demo-bar{position:fixed;inset:auto 12px 12px auto;z-index:90;background:var(--saffron);color:var(--ink);font-size:12.5px;padding:8px 12px;border-radius:99px;text-decoration:none;font-weight:600}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference;color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:var(--disp);font-size:28px;text-decoration:none}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;background:var(--tomato);color:#fff;text-decoration:none;font-weight:600;border:0}
+.pill:hover{background:var(--saffron);color:var(--ink)}
+.pill.line{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.pill.line:hover{background:var(--linen);color:var(--ink)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw;padding:120px 0 70px;position:relative}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(60px,8.4vw,138px);line-height:.92;letter-spacing:-.02em}
+.hero p{max-width:440px;margin:28px 0 34px;font-size:clamp(17px,1.3vw,19px);color:#D6D3C8}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center}
+.plate{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#FBF9F4 0 52%,#EDE9DF 53% 64%,#FBF9F4 65% 70%,#D9D4C7 71%);box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;inset:0;animation:rot 26s linear infinite}
+.ring text{font-family:var(--body);font-size:13.5px;letter-spacing:.22em;fill:var(--saffron);font-weight:600}
+@keyframes rot{to{transform:rotate(360deg)}}
+.float{position:absolute;pointer-events:none}
+/* intro */
+section{padding:clamp(90px,12vw,170px) 0}
+.intro{background:var(--linen);color:var(--ink)}
+.intro p.big{font-family:var(--disp);font-size:clamp(32px,4.2vw,64px);line-height:1.08;max-width:22ch;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:70px;border-top:1px solid rgba(29,34,19,.2);padding-top:30px}
+.facts b{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5vw,80px);display:block;line-height:1;color:var(--tomato)}
+.facts span{color:#4F5640}
+/* menu */
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.h2{font-family:var(--disp);font-weight:400;font-size:clamp(52px,7vw,112px);line-height:.95;letter-spacing:-.02em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1.5px solid rgba(241,238,232,.35);color:var(--linen);padding:10px 18px;border-radius:99px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+.panels{margin-top:50px;position:relative}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}
+.panel[hidden]{display:none}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:24px 0;border-bottom:1px solid rgba(241,238,232,.16)}
+.dish h3{font-family:var(--disp);font-weight:400;font-size:clamp(24px,2.1vw,31px);line-height:1.1}
+.dish .p{font-family:var(--disp);font-size:24px;color:var(--saffron)}
+.dish p{grid-column:1/-1;color:#C9C6B9;font-size:15.5px}
+/* day timeline */
+.day{background:var(--olive2);padding:0;overflow:hidden}
+.day-inner{height:100svh;display:flex;align-items:center}
+.track{display:flex;gap:4vw;padding-left:4vw;padding-right:8vw;align-items:center;will-change:transform}
+.slide{flex:0 0 auto;width:min(560px,80vw)}
+.slide.title{width:min(520px,80vw)}
+.slide .hr{font-family:var(--disp);font-size:clamp(110px,14vw,220px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px var(--saffron)}
+.slide h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3vw,44px);margin:18px 0 10px}
+.slide p{color:#D2CFC2;max-width:40ch}
+.slide .swatch{height:280px;border-radius:200px 200px 24px 24px;margin-bottom:28px;position:relative;overflow:hidden}
+/* reserve */
+.reserve{background:var(--tomato);color:#fff;text-align:center}
+.reserve .h2{max-width:12ch;margin:0 auto}
+.reserve p{max-width:520px;margin:26px auto 36px;font-size:19px}
+.reserve .pill{background:var(--ink)}.reserve .pill:hover{background:var(--saffron);color:var(--ink)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:70px 0;border-top:1px solid rgba(241,238,232,.16)}
+.info h4{font-family:var(--disp);font-weight:400;font-size:24px;margin-bottom:8px;color:var(--saffron)}
+.info p{color:#D2CFC2}
+footer{padding:0 0 40px;color:#9DA08E;font-size:14px}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding-top:100px}
+  .stage{max-width:420px;order:-1}
+  .facts,.info{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr}
+  .day-inner{height:auto;padding:90px 0}
+  .track{flex-direction:column;padding:0 4vw;gap:60px;align-items:stretch}
+  .slide{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<header><div class="wrap nav"><a class="logo" href="#">Lume</a><nav aria-label="Main"><ul><li><a href="#menu">Menu</a></li><li><a href="#day">Our day</a></li><li><a href="#reserve">Reserve</a></li></ul></nav><a class="pill line" href="#reserve" data-magnetic>Book a table</a></div></header>
+<main id="main">
+<section class="wrap hero" style="padding-inline:0" data-spotlight>
+  <div>
+    <h1 data-split-load="words" data-split-stagger="0.07">Pasta rolled by hand at nine. Gone by ten.</h1>
+    <p data-reveal="up" data-load data-reveal-delay="0.55">Osteria Lume is a twenty-eight seat trattoria on Alder Street. Fresh pasta, a wood oven, and a short list of natural wines.</p>
+    <div class="ctas" data-reveal="up" data-load data-reveal-delay="0.7"><a class="pill" href="#reserve" data-magnetic>Book a table</a><a class="pill line" href="#menu">Tonight's menu</a></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 600 600"><defs><path id="c" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/></defs><text><textPath href="#c">HANDMADE PASTA · WOOD OVEN · NATURAL WINE · ALDER STREET · HANDMADE PASTA · WOOD OVEN · NATURAL WINE ·</textPath></text></svg>
+    <div class="plate" id="plate">
+      <svg viewBox="0 0 400 400" data-draw fill="none" stroke-linecap="round">
+        <g stroke="#E9B44C" stroke-width="9">
+          <path d="M120 210c20-40 60-40 80-10s60 30 80-10"/><path d="M110 240c30-30 70-20 90 5s60 25 95-15"/><path d="M130 175c25-30 60-25 80 0s55 20 75-10"/><path d="M135 270c25-15 55-10 75 8s50 10 70-8"/><path d="M150 150c20-15 45-12 60 2s40 10 55-6"/>
+        </g>
+        <g stroke="#D9442B" stroke-width="7"><path d="M150 205c10-6 20 4 12 10"/><path d="M230 250c10-6 20 4 12 10"/><path d="M255 180c10-6 20 4 12 10"/></g>
+      </svg>
+      <svg viewBox="0 0 400 400"><g fill="#4C7A2E"><ellipse class="leaf" cx="250" cy="150" rx="22" ry="11" transform="rotate(-35 250 150)"/><ellipse class="leaf" cx="268" cy="168" rx="18" ry="9" transform="rotate(20 268 168)"/><ellipse class="leaf" cx="160" cy="250" rx="20" ry="10" transform="rotate(30 160 250)"/></g><g fill="#F7F3E8" opacity=".9"><circle cx="190" cy="200" r="4"/><circle cx="215" cy="225" r="3"/><circle cx="240" cy="205" r="3.5"/><circle cx="175" cy="230" r="3"/></g></svg>
+    </div>
+    <svg class="float f1" viewBox="0 0 60 60" style="width:70px;left:-2%;top:12%"><circle cx="30" cy="32" r="24" fill="#D9442B"/><path d="M30 8c-4 4-10 4-12 2 4 6 8 6 12 4 4 2 8 2 12-4-2 2-8 2-12-2z" fill="#4C7A2E"/></svg>
+    <svg class="float f2" viewBox="0 0 60 30" style="width:90px;right:-4%;top:62%"><ellipse cx="30" cy="15" rx="28" ry="12" fill="#4C7A2E" transform="rotate(-18 30 15)"/></svg>
+    <svg class="float f3" viewBox="0 0 40 40" style="width:44px;left:8%;bottom:4%"><circle cx="20" cy="20" r="16" fill="#F2A71B"/></svg>
+  </div>
+</section>
+<section class="intro"><div class="wrap">
+  <p class="big" data-split="lines">We make one thing well: the kind of dinner you remember on the walk home.</p>
+  <div class="facts" data-stagger="0.12"><div><b data-count="28">28</b><span>seats, so book ahead on weekends</span></div><div><b data-count="9">9</b><span>pastas, rolled every morning</span></div><div><b data-count="40" data-count-suffix="+">40+</b><span>low-intervention wines by the glass or bottle</span></div></div>
+</div></section>
+<section id="menu"><div class="wrap">
+  <div class="menu-head"><h2 class="h2" data-split="lines">Tonight</h2>
+    <div class="tabs" role="tablist" aria-label="Menu courses"><button role="tab" aria-selected="true" aria-controls="p1" id="t1">Antipasti</button><button role="tab" aria-selected="false" aria-controls="p2" id="t2">Pasta</button><button role="tab" aria-selected="false" aria-controls="p3" id="t3">Secondi</button><button role="tab" aria-selected="false" aria-controls="p4" id="t4">Dolci</button></div></div>
+  <div class="panels">
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="dish"><h3>Burrata, charred peaches</h3><span class="p">16</span><p>Basil oil, black pepper, grilled sourdough.</p></div>
+      <div class="dish"><h3>Fritto misto</h3><span class="p">18</span><p>Squid, shrimp, lemon slices, aioli.</p></div>
+      <div class="dish"><h3>Beef carpaccio</h3><span class="p">17</span><p>Arugula, shaved parmigiano, capers.</p></div>
+      <div class="dish"><h3>Wood-oven focaccia</h3><span class="p">7</span><p>Rosemary, flaky salt, whipped ricotta.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="dish"><h3>Cacio e pepe</h3><span class="p">21</span><p>Tonnarelli, pecorino romano, toasted pepper.</p></div>
+      <div class="dish"><h3>Pappardelle al ragù</h3><span class="p">26</span><p>Eight-hour beef and pork ragù.</p></div>
+      <div class="dish"><h3>Agnolotti del plin</h3><span class="p">24</span><p>Roast meat filling, brown butter, sage.</p></div>
+      <div class="dish"><h3>Spaghetti alle vongole</h3><span class="p">27</span><p>Clams, white wine, chili, parsley.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="dish"><h3>Half chicken, wood oven</h3><span class="p">29</span><p>Salsa verde, crispy potatoes.</p></div>
+      <div class="dish"><h3>Whole branzino</h3><span class="p">36</span><p>Fennel, blood orange, olives.</p></div>
+      <div class="dish"><h3>Pork chop</h3><span class="p">34</span><p>Apples, mustard seeds, braised greens.</p></div>
+      <div class="dish"><h3>Melanzane</h3><span class="p">22</span><p>Eggplant, tomato, smoked mozzarella.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="dish"><h3>Tiramisù</h3><span class="p">11</span><p>Made each morning, served cold.</p></div>
+      <div class="dish"><h3>Olive oil cake</h3><span class="p">10</span><p>Citrus, mascarpone, pistachio.</p></div>
+      <div class="dish"><h3>Affogato</h3><span class="p">8</span><p>Fior di latte, a shot of espresso.</p></div>
+      <div class="dish"><h3>Affogato with amaro</h3><span class="p">13</span><p>The same, plus a pour of amaro.</p></div>
+    </div>
+  </div>
+</div></section>
+<section class="day" id="day" data-pin-horizontal><div class="day-inner"><div class="track" data-track>
+  <div class="slide title"><h2 class="h2">A day at Lume</h2><p style="margin-top:20px">Scroll through the kitchen's day, from the first dough to the last plate.</p></div>
+  <div class="slide"><div class="swatch" style="background:var(--saffron)" data-h-parallax></div><div class="hr">9:00</div><h3>Dough</h3><p>Flour, eggs and patience. Nine pastas are rolled and cut before lunch.</p></div>
+  <div class="slide"><div class="swatch" style="background:var(--tomato)" data-h-parallax></div><div class="hr">14:00</div><h3>Sauces</h3><p>The ragù starts. It won't be ready for eight more hours.</p></div>
+  <div class="slide"><div class="swatch" style="background:#6F8F4E" data-h-parallax></div><div class="hr">17:30</div><h3>Doors</h3><p>Candles lit, wine open, first tables seated.</p></div>
+  <div class="slide"><div class="swatch" style="background:var(--linen)" data-h-parallax></div><div class="hr">22:30</div><h3>Last plate</h3><p>The final tiramisù leaves the pass. Tomorrow, the same again.</p></div>
+</div></div></section>
+<section class="reserve" id="reserve"><div class="wrap">
+  <h2 class="h2" data-split="words">Keep a seat for me</h2>
+  <p data-reveal="up">Book up to 30 days ahead. Walk-ins welcome at the bar.</p>
+  <a class="pill" href="#" data-magnetic>Reserve a table</a>
+</div></section>
+<div class="wrap info" data-stagger="0.1"><div><h4>Find us</h4><p>118 Alder Street<br>Portland, OR</p></div><div><h4>Hours</h4><p>Tue to Sun, 5pm to 10:30pm<br>Closed Mondays</p></div><div><h4>Private dinners</h4><p>The whole room seats 28.<br>Ask about buyouts.</p></div></div>
+</main>
+<footer><div class="wrap">Osteria Lume is a fictional restaurant. Demo site by Overture. <a href="/">overture studio</a></div></footer>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+<script>
+// tabs (works with or without motion)
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select((i+1)%tabs.length,true);if(e.key==='ArrowLeft')select((i-1+tabs.length)%tabs.length,true);});});
+function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=j!==i;if(j===i&&window.gsap&&!Kit.reduce){gsap.from(p.children,{y:24,autoAlpha:0,duration:.7,ease:'expo.out',stagger:.06});}});if(focus)tabs[i].focus();}
+Kit.ready((gsap,K)=>{
+  if(K.reduce)return;
+  gsap.from('#plate',{scale:.6,rotate:-40,autoAlpha:0,duration:1.6,ease:'expo.out',delay:.2});
+  gsap.from('.ring',{autoAlpha:0,duration:1.2,delay:.6});
+  gsap.from('.float',{scale:0,duration:1.2,ease:'back.out(2)',stagger:.12,delay:.8});
+  gsap.to('.f1',{y:-18,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('.f2',{y:14,rotate:10,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('.f3',{y:-10,duration:2.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  if(K.fine){const st=document.querySelector('.stage');const px=gsap.quickTo('#plate','x',{duration:1,ease:'power3'}),py=gsap.quickTo('#plate','y',{duration:1,ease:'power3'});
+    window.addEventListener('pointermove',e=>{px((e.clientX/innerWidth-.5)*-30);py((e.clientY/innerHeight-.5)*-30);});}
+  gsap.to('#plate svg',{rotate:40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+});
+</script>
+</body>
+</html>

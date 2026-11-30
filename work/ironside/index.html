@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ironside Barber Co. — Demo site by Overture</title>
+<meta name="description" content="Demo website for a fictional barbershop, designed and built by Overture.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+:root{--bone:#ECE7DD;--navy:#14213D;--red:#C8102E;--steel:#6B7280;--paper:#F7F4EE;--disp:"Anton",Impact,sans-serif;--body:"Archivo",system-ui,sans-serif}
+body{background:var(--bone);color:var(--navy);font-family:var(--body);font-size:17px;line-height:1.55}
+.demo-bar{position:fixed;inset:auto 12px 12px auto;z-index:90;background:var(--navy);color:var(--bone);font-size:12.5px;padding:8px 12px;border-radius:99px;text-decoration:none}
+.demo-bar:hover{background:var(--red)}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+header{position:absolute;inset:0 0 auto;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{font-family:var(--disp);font-size:26px;letter-spacing:.02em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:12px;height:30px;border-radius:6px;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,#fff 6px 12px,var(--navy) 12px 18px,#fff 18px 24px);background-size:100% 34px;animation:pole 1.2s linear infinite}
+@keyframes pole{to{background-position:0 34px}}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-weight:600;font-stretch:90%}
+.nav a{text-decoration:none}
+.nav ul a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-stretch:95%;padding:16px 26px;border-radius:999px;border:0;letter-spacing:.01em}
+.btn:hover{background:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--bone)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:auto 1fr auto;gap:0 4vw;align-items:end;padding-top:120px;padding-bottom:56px;position:relative;overflow:hidden}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(84px,min(17vw,19.5vh),300px);line-height:.84;letter-spacing:-.01em;text-transform:uppercase;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.hero .info{padding-bottom:8px}.hero .lede{max-width:400px;font-size:clamp(17px,1.4vw,20px);margin:28px 0 30px;font-stretch:96%}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+.pole{width:clamp(70px,8vw,118px);height:min(64svh,600px);border-radius:999px;position:relative;align-self:center;background:repeating-linear-gradient(-38deg,var(--red) 0 22px,#fff 22px 44px,var(--navy) 44px 66px,#fff 66px 88px);background-size:100% 143px;animation:spin 2.4s linear infinite;box-shadow:inset -18px 0 30px rgba(0,0,0,.28),inset 14px 0 22px rgba(255,255,255,.5)}
+.pole::before,.pole::after{content:"";position:absolute;left:-10%;width:120%;height:46px;border-radius:14px;background:linear-gradient(90deg,#9aa0a6,#e7e9ec 45%,#6b7280);}
+.pole::before{top:-30px}.pole::after{bottom:-30px}
+@keyframes spin{to{background-position:0 143px}}
+.meta{display:flex;gap:28px;margin-top:34px;font-size:14px;color:var(--steel);font-stretch:90%}
+.meta b{color:var(--navy);display:block;font-size:15px}
+/* marquee */
+.band{background:var(--navy);color:var(--bone);padding:22px 0;font-family:var(--disp);font-size:clamp(34px,5vw,72px);text-transform:uppercase;line-height:1}
+.band span{padding-right:.6em;display:inline-flex;align-items:center;gap:.6em}
+.band span::after{content:"";width:.42em;height:.42em;background:var(--red);border-radius:50%}
+/* services */
+section{padding:clamp(80px,11vw,150px) 0}
+.h2{font-family:var(--disp);font-weight:400;font-size:clamp(54px,8vw,124px);line-height:.9;text-transform:uppercase}
+.svc{display:grid;grid-template-columns:5fr 7fr;gap:6vw;align-items:start}
+.svc p.note{margin-top:22px;max-width:330px;color:var(--steel)}
+.menu{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:22px 6px;border-bottom:1px solid rgba(20,33,61,.18);position:relative;transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+.menu li::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.menu{position:relative;z-index:0}
+.menu li:hover{color:#fff;padding-left:18px}
+.menu li:hover::before{transform:scaleY(1)}
+.menu h3{font-family:var(--disp);font-weight:400;font-size:clamp(26px,2.6vw,38px);text-transform:uppercase;line-height:1}
+.menu .price{font-family:var(--disp);font-size:clamp(26px,2.6vw,38px)}
+.menu small{grid-column:1/-1;font-size:15px;opacity:.8}
+/* barbers */
+.crew{background:var(--paper)}
+.crew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.card{background:var(--navy);color:var(--bone);border-radius:22px;padding:26px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.card .mono{font-family:var(--disp);font-size:clamp(120px,14vw,200px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(236,231,221,.35);position:absolute;right:-10px;top:10px}
+.card:nth-child(2){background:var(--red)}.card:nth-child(2) .mono{-webkit-text-stroke-color:rgba(255,255,255,.45)}
+.card:nth-child(3){background:#2B3A55}
+.card h3{font-family:var(--disp);font-weight:400;font-size:40px;text-transform:uppercase;line-height:1}
+.card p{font-size:15px;opacity:.85;margin-top:6px}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:5px 12px;font-size:13px;font-stretch:90%;align-self:flex-start}
+/* quote */
+.quote{text-align:center}
+.quote blockquote{font-family:var(--disp);font-size:clamp(40px,6vw,96px);line-height:.95;text-transform:uppercase;max-width:15ch;margin:0 auto}
+.quote cite{display:block;margin-top:26px;font-style:normal;color:var(--steel)}
+/* visit */
+.visit{background:var(--red);color:#fff}
+.visit-grid{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:end}
+.visit .h2{color:#fff}
+.hours{list-style:none;margin:0;padding:0;font-size:18px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.visit .btn{background:var(--navy);margin-top:30px}.visit .btn:hover{background:#fff;color:var(--navy)}
+.visit address{font-style:normal;margin-top:28px;font-size:20px}
+footer{padding:40px 0;font-size:14px;color:var(--steel)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding-top:110px}.hero .lede{margin-top:22px}
+  .pole{position:absolute;right:6vw;top:140px;height:190px;width:44px;margin:0}
+  .pole::before,.pole::after{height:18px;top:-12px}.pole::after{top:auto;bottom:-12px}
+  .svc,.visit-grid{grid-template-columns:1fr}
+  .crew-grid{grid-template-columns:1fr}
+  .card{aspect-ratio:auto;min-height:300px}
+  .meta{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><i aria-hidden="true"></i>Ironside</a>
+  <nav aria-label="Main"><ul><li><a href="#services">Services</a></li><li><a href="#crew">Barbers</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+  <a class="btn" href="#visit" data-magnetic>Book a chair</a>
+</div></header>
+<main id="main">
+<section class="hero wrap" style="padding-inline:0">
+  <div>
+    <h1 data-split-load="chars" data-split-stagger="0.035"><span>Sharp</span><span class="r">cuts.</span><span>Steady</span><span>hands.</span></h1>
+  </div>
+  <div class="info">
+    <p class="lede" data-reveal="up" data-load data-reveal-delay="0.6">Fades, classic cuts and hot-towel shaves on Grand Street. Walk in or book a chair in under a minute.</p>
+    <div class="row" data-reveal="up" data-load data-reveal-delay="0.75"><a class="btn" href="#visit" data-magnetic>Book a chair</a><a class="btn ghost" href="#services">See prices</a></div>
+    <div class="meta" data-reveal="fade" data-load data-reveal-delay="1"><div><b>Open 7 days</b>8am to 8pm</div><div><b>Walk-ins</b>Always welcome</div><div><b>4 chairs</b>Avg wait 12 min</div></div>
+  </div>
+  <div class="pole" aria-hidden="true" data-parallax="-0.25"></div>
+</section>
+<div class="band" data-marquee="22" aria-hidden="true"><div><span>Walk-ins welcome</span><span>Skin fades</span><span>Hot towel shaves</span><span>Beard sculpting</span><span>Kids cuts</span></div></div>
+<section id="services"><div class="wrap svc">
+  <div><h2 class="h2" data-split="lines">The<br>menu</h2><p class="note" data-reveal="up">Every cut includes a consult, a hot-towel finish and a neck shave. Prices include tax.</p></div>
+  <ul class="menu" role="list" data-stagger="0.07">
+    <li><h3>Classic cut</h3><span class="price">$38</span><small>Scissor or clipper, styled to finish.</small></li>
+    <li><h3>Skin fade</h3><span class="price">$45</span><small>Bald to blended, any length up top.</small></li>
+    <li><h3>Hot towel shave</h3><span class="price">$42</span><small>Straight razor, pre-shave oil, two hot towels.</small></li>
+    <li><h3>Cut &amp; beard</h3><span class="price">$58</span><small>Our most booked. Line-up and beard shape included.</small></li>
+    <li><h3>Beard sculpt</h3><span class="price">$25</span><small>Shape, line-up and balm.</small></li>
+    <li><h3>Kids, under 12</h3><span class="price">$28</span><small>Patient barbers, free lollipop.</small></li>
+  </ul>
+</div></section>
+<section class="crew" id="crew"><div class="wrap">
+  <h2 class="h2" data-split="lines">Meet the<br>barbers</h2>
+  <div class="crew-grid" data-stagger="0.12">
+    <article class="card" data-tilt="6"><span class="mono" aria-hidden="true">MR</span><span class="tag">Owner · 14 years</span><div><h3>Marco Ruiz</h3><p>Classic cuts and razor work. Ask him about the 1950s pomp.</p></div></article>
+    <article class="card" data-tilt="6"><span class="mono" aria-hidden="true">DK</span><span class="tag">Fade specialist</span><div><h3>Dani Kim</h3><p>Skin fades, tapers and designs. Books out fast on Fridays.</p></div></article>
+    <article class="card" data-tilt="6"><span class="mono" aria-hidden="true">TJ</span><span class="tag">Beards &amp; shaves</span><div><h3>Theo James</h3><p>Hot-towel shaves and beard shaping. Calmest hands on Grand.</p></div></article>
+  </div>
+</div></section>
+<section class="quote"><div class="wrap">
+  <blockquote data-split="words" data-skew>Best fade I've had in this city. In and out in thirty.</blockquote>
+  <cite data-reveal="fade">Sample review, fictional customer</cite>
+</div></section>
+<section class="visit" id="visit"><div class="wrap visit-grid">
+  <div><h2 class="h2" data-split="lines">Pull up<br>a chair</h2><address data-reveal="up">412 Grand Street, Brooklyn<br>(555) 014-2218</address><a class="btn" href="#" data-magnetic>Book online</a></div>
+  <ul class="hours" role="list" data-stagger="0.05"><li><span>Mon to Fri</span><span>8am to 8pm</span></li><li><span>Saturday</span><span>8am to 6pm</span></li><li><span>Sunday</span><span>10am to 4pm</span></li><li><span>Holidays</span><span>Check Instagram</span></li></ul>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Ironside Barber Co. is a fictional business. Demo site by Overture.</span><a href="/">overture studio</a></div></footer>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+</body>
+</html>
