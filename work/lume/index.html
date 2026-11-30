@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="/kit/fonts.css">
 <link rel="stylesheet" href="/kit/base.css">
 <style>
-:root{--olive:#26311A;--olive2:#35432A;--tomato:#D9442B;--saffron:#F2A71B;--linen:#F1EEE8;--ink:#1D2213;--disp:"Gloock",Georgia,serif;--body:"Work Sans",system-ui,sans-serif}
+:root{--olive:#26311A;--olive2:#35432A;--tomato:#B52F21;--saffron:#F2A71B;--linen:#F1EEE8;--ink:#1D2213;--disp:"Gloock",Georgia,serif;--body:"Work Sans",system-ui,sans-serif}
 body{background:var(--olive);color:var(--linen);font-family:var(--body);font-size:17px;line-height:1.6}
 .demo-bar{position:fixed;inset:auto 12px 12px auto;z-index:90;background:var(--saffron);color:var(--ink);font-size:12.5px;padding:8px 12px;border-radius:99px;text-decoration:none;font-weight:600}
 .wrap{width:min(1240px,92vw);margin-inline:auto}
-header{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference;color:#fff}
+header{position:absolute;inset:0 0 auto;z-index:30}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
 .logo{font-family:var(--disp);font-size:28px;text-decoration:none}
 .nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
@@ -24,15 +24,19 @@ header{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference;color:
 .pill.line{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
 .pill.line:hover{background:var(--linen);color:var(--ink)}
 /* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw;padding:120px 0 70px;position:relative}
-.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(60px,8.4vw,138px);line-height:.92;letter-spacing:-.02em}
+.hero-shell{background:radial-gradient(ellipse at 73% 46%,#3B4827,transparent 57%);overflow:clip}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:4vw;padding:120px 0 70px;position:relative}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(55px,8.4vw,138px);line-height:.94;letter-spacing:-.045em}
+.hero h1 em{font-weight:400;color:#FFD58B}
+.hero .service{display:flex;align-items:center;gap:12px;color:#FFD58B;font-size:14px;margin:0 0 24px}
+.service::before{content:"";width:26px;height:1px;background:currentColor}
 .hero p{max-width:440px;margin:28px 0 34px;font-size:clamp(17px,1.3vw,19px);color:#D6D3C8}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .stage{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center}
 .plate{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#FBF9F4 0 52%,#EDE9DF 53% 64%,#FBF9F4 65% 70%,#D9D4C7 71%);box-shadow:0 40px 80px rgba(0,0,0,.35)}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .ring{position:absolute;inset:0;animation:rot 26s linear infinite}
-.ring text{font-family:var(--body);font-size:13.5px;letter-spacing:.22em;fill:var(--saffron);font-weight:600}
+.ring text{font-family:var(--body);font-size:13.5px;fill:var(--saffron);font-weight:600}
 @keyframes rot{to{transform:rotate(360deg)}}
 .float{position:absolute;pointer-events:none}
 /* intro */
@@ -57,14 +61,16 @@ section{padding:clamp(90px,12vw,170px) 0}
 .dish p{grid-column:1/-1;color:#C9C6B9;font-size:15.5px}
 /* day timeline */
 .day{background:var(--olive2);padding:0;overflow:hidden}
-.day-inner{height:100svh;display:flex;align-items:center}
+.day-inner{min-height:100svh;display:flex;align-items:center}
 .track{display:flex;gap:4vw;padding-left:4vw;padding-right:8vw;align-items:center;will-change:transform}
 .slide{flex:0 0 auto;width:min(560px,80vw)}
 .slide.title{width:min(520px,80vw)}
-.slide .hr{font-family:var(--disp);font-size:clamp(110px,14vw,220px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px var(--saffron)}
+.slide .hr{font-family:var(--disp);font-size:clamp(80px,12vw,185px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--saffron);font-variant-numeric:lining-nums}
 .slide h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3vw,44px);margin:18px 0 10px}
 .slide p{color:#D2CFC2;max-width:40ch}
-.slide .swatch{height:280px;border-radius:200px 200px 24px 24px;margin-bottom:28px;position:relative;overflow:hidden}
+.slide .swatch{height:clamp(180px,30svh,280px);border-radius:200px 200px 18px 18px;margin-bottom:28px;display:grid;place-items:center}
+.swatch svg{width:55%;height:76%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dough{background:#F2A71B;color:#4C3304}.sauces{background:#B52F21;color:#ffe3b5}.doors{background:#BCC38B;color:#304023}.dessert{background:#E5D6BE;color:#694330}
 /* reserve */
 .reserve{background:var(--tomato);color:#fff;text-align:center}
 .reserve .h2{max-width:12ch;margin:0 auto}
@@ -73,32 +79,41 @@ section{padding:clamp(90px,12vw,170px) 0}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:70px 0;border-top:1px solid rgba(241,238,232,.16)}
 .info h4{font-family:var(--disp);font-weight:400;font-size:24px;margin-bottom:8px;color:var(--saffron)}
 .info p{color:#D2CFC2}
-footer{padding:0 0 40px;color:#9DA08E;font-size:14px}
-@media (max-width:860px){
+footer{padding:0 0 76px;color:#BFC1B0;font-size:14px}
+@media (max-width:859px){
   .nav ul{display:none}
-  .hero{grid-template-columns:1fr;padding-top:100px}
-  .stage{max-width:420px;order:-1}
-  .facts,.info{grid-template-columns:1fr}
-  .panel{grid-template-columns:1fr}
-  .day-inner{height:auto;padding:90px 0}
-  .track{flex-direction:column;padding:0 4vw;gap:60px;align-items:stretch}
+  .nav{padding:16px 0}
+  .nav .pill{padding:9px 16px;font-size:14px}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:100px 0 45px;gap:24px}
+  .hero p{margin:18px 0 22px}
+  .hero .service{margin:0 0 14px}
+  .hero .ctas .pill{padding:11px 17px;font-size:15px}
+  .stage{max-width:300px}
+  .facts,.info,.panel{grid-template-columns:1fr}
+}
+@media (max-width:859px),(prefers-reduced-motion:reduce){
+  .day-inner{min-height:0;padding:90px 0}
+  .track{width:min(1240px,92vw);margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:52px 36px;align-items:start}
+  .slide.title{grid-column:1/-1}
   .slide{width:100%}
 }
+@media (max-width:600px){.track{grid-template-columns:1fr}.slide.title{width:100%}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
 <header><div class="wrap nav"><a class="logo" href="#">Lume</a><nav aria-label="Main"><ul><li><a href="#menu">Menu</a></li><li><a href="#day">Our day</a></li><li><a href="#reserve">Reserve</a></li></ul></nav><a class="pill line" href="#reserve" data-magnetic>Book a table</a></div></header>
-<main id="main">
-<section class="wrap hero" style="padding-inline:0" data-spotlight>
+<main id="main" tabindex="-1">
+<div class="hero-shell"><section class="wrap hero">
   <div>
-    <h1 data-split-load="words" data-split-stagger="0.07">Pasta rolled by hand at nine. Gone by ten.</h1>
+    <p class="service">Osteria Lume · Portland, OR</p>
+    <h1 data-split-load="chars" data-split-stagger="0.022">Pasta by hand.<br><em>Wine by the glass.</em></h1>
     <p data-reveal="up" data-load data-reveal-delay="0.55">Osteria Lume is a twenty-eight seat trattoria on Alder Street. Fresh pasta, a wood oven, and a short list of natural wines.</p>
     <div class="ctas" data-reveal="up" data-load data-reveal-delay="0.7"><a class="pill" href="#reserve" data-magnetic>Book a table</a><a class="pill line" href="#menu">Tonight's menu</a></div>
   </div>
   <div class="stage" aria-hidden="true">
-    <svg class="ring" viewBox="0 0 600 600"><defs><path id="c" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/></defs><text><textPath href="#c">HANDMADE PASTA · WOOD OVEN · NATURAL WINE · ALDER STREET · HANDMADE PASTA · WOOD OVEN · NATURAL WINE ·</textPath></text></svg>
+    <svg class="ring" viewBox="0 0 600 600"><defs><path id="c" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/></defs><text textLength="1760" lengthAdjust="spacing"><textPath href="#c">HANDMADE PASTA · WOOD OVEN · NATURAL WINE · ALDER STREET · HANDMADE PASTA · WOOD OVEN · NATURAL WINE · ALDER STREET ·</textPath></text></svg>
     <div class="plate" id="plate">
       <svg viewBox="0 0 400 400" data-draw fill="none" stroke-linecap="round">
         <g stroke="#E9B44C" stroke-width="9">
@@ -112,34 +127,34 @@ footer{padding:0 0 40px;color:#9DA08E;font-size:14px}
     <svg class="float f2" viewBox="0 0 60 30" style="width:90px;right:-4%;top:62%"><ellipse cx="30" cy="15" rx="28" ry="12" fill="#4C7A2E" transform="rotate(-18 30 15)"/></svg>
     <svg class="float f3" viewBox="0 0 40 40" style="width:44px;left:8%;bottom:4%"><circle cx="20" cy="20" r="16" fill="#F2A71B"/></svg>
   </div>
-</section>
+</section></div>
 <section class="intro"><div class="wrap">
-  <p class="big" data-split="lines">We make one thing well: the kind of dinner you remember on the walk home.</p>
+  <p class="big" data-reveal="up">We make one thing well: the kind of dinner you remember on the walk home.</p>
   <div class="facts" data-stagger="0.12"><div><b data-count="28">28</b><span>seats, so book ahead on weekends</span></div><div><b data-count="9">9</b><span>pastas, rolled every morning</span></div><div><b data-count="40" data-count-suffix="+">40+</b><span>low-intervention wines by the glass or bottle</span></div></div>
 </div></section>
 <section id="menu"><div class="wrap">
   <div class="menu-head"><h2 class="h2" data-split="lines">Tonight</h2>
-    <div class="tabs" role="tablist" aria-label="Menu courses"><button role="tab" aria-selected="true" aria-controls="p1" id="t1">Antipasti</button><button role="tab" aria-selected="false" aria-controls="p2" id="t2">Pasta</button><button role="tab" aria-selected="false" aria-controls="p3" id="t3">Secondi</button><button role="tab" aria-selected="false" aria-controls="p4" id="t4">Dolci</button></div></div>
+    <div class="tabs" role="tablist" aria-label="Menu courses"><button role="tab" aria-selected="true" aria-controls="p1" id="t1">Antipasti</button><button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Pasta</button><button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Secondi</button><button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Dolci</button></div></div>
   <div class="panels">
-    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
       <div class="dish"><h3>Burrata, charred peaches</h3><span class="p">16</span><p>Basil oil, black pepper, grilled sourdough.</p></div>
       <div class="dish"><h3>Fritto misto</h3><span class="p">18</span><p>Squid, shrimp, lemon slices, aioli.</p></div>
       <div class="dish"><h3>Beef carpaccio</h3><span class="p">17</span><p>Arugula, shaved parmigiano, capers.</p></div>
       <div class="dish"><h3>Wood-oven focaccia</h3><span class="p">7</span><p>Rosemary, flaky salt, whipped ricotta.</p></div>
     </div>
-    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
       <div class="dish"><h3>Cacio e pepe</h3><span class="p">21</span><p>Tonnarelli, pecorino romano, toasted pepper.</p></div>
       <div class="dish"><h3>Pappardelle al ragù</h3><span class="p">26</span><p>Eight-hour beef and pork ragù.</p></div>
       <div class="dish"><h3>Agnolotti del plin</h3><span class="p">24</span><p>Roast meat filling, brown butter, sage.</p></div>
       <div class="dish"><h3>Spaghetti alle vongole</h3><span class="p">27</span><p>Clams, white wine, chili, parsley.</p></div>
     </div>
-    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
       <div class="dish"><h3>Half chicken, wood oven</h3><span class="p">29</span><p>Salsa verde, crispy potatoes.</p></div>
       <div class="dish"><h3>Whole branzino</h3><span class="p">36</span><p>Fennel, blood orange, olives.</p></div>
       <div class="dish"><h3>Pork chop</h3><span class="p">34</span><p>Apples, mustard seeds, braised greens.</p></div>
       <div class="dish"><h3>Melanzane</h3><span class="p">22</span><p>Eggplant, tomato, smoked mozzarella.</p></div>
     </div>
-    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
       <div class="dish"><h3>Tiramisù</h3><span class="p">11</span><p>Made each morning, served cold.</p></div>
       <div class="dish"><h3>Olive oil cake</h3><span class="p">10</span><p>Citrus, mascarpone, pistachio.</p></div>
       <div class="dish"><h3>Affogato</h3><span class="p">8</span><p>Fior di latte, a shot of espresso.</p></div>
@@ -148,16 +163,16 @@ footer{padding:0 0 40px;color:#9DA08E;font-size:14px}
   </div>
 </div></section>
 <section class="day" id="day" data-pin-horizontal><div class="day-inner"><div class="track" data-track>
-  <div class="slide title"><h2 class="h2">A day at Lume</h2><p style="margin-top:20px">Scroll through the kitchen's day, from the first dough to the last plate.</p></div>
-  <div class="slide"><div class="swatch" style="background:var(--saffron)" data-h-parallax></div><div class="hr">9:00</div><h3>Dough</h3><p>Flour, eggs and patience. Nine pastas are rolled and cut before lunch.</p></div>
-  <div class="slide"><div class="swatch" style="background:var(--tomato)" data-h-parallax></div><div class="hr">14:00</div><h3>Sauces</h3><p>The ragù starts. It won't be ready for eight more hours.</p></div>
-  <div class="slide"><div class="swatch" style="background:#6F8F4E" data-h-parallax></div><div class="hr">17:30</div><h3>Doors</h3><p>Candles lit, wine open, first tables seated.</p></div>
-  <div class="slide"><div class="swatch" style="background:var(--linen)" data-h-parallax></div><div class="hr">22:30</div><h3>Last plate</h3><p>The final tiramisù leaves the pass. Tomorrow, the same again.</p></div>
+  <div class="slide title"><h2 class="h2">A day at Lume</h2><p style="margin-top:20px">From the first dusting of flour to the last order of tiramisù.</p></div>
+  <div class="slide"><div class="swatch dough" aria-hidden="true"><svg viewBox="0 0 220 150" data-h-parallax><path d="M65 85l65-53q9-7 17 1l18 22q7 8-2 16l-65 53q-9 7-16-1l-18-22q-7-8 1-16Z M65 96l-28 23q-6 6 0 12t12 1l29-23 M154 41l31-25q7-4 12 3t-2 12l-28 23 M30 81q30-30 56-25 M123 119q42 1 66-27 M136 130q27 0 48-15"/><path d="M53 42h1m-13 17h1m136 23h1m-67 49h1" stroke-width="6"/></svg></div><div class="hr">9:00</div><h3>Dough</h3><p>Flour, eggs and patience. Nine pastas are rolled and cut before lunch.</p></div>
+  <div class="slide"><div class="swatch sauces" aria-hidden="true"><svg viewBox="0 0 220 150" data-h-parallax><path d="M39 83h142v18q0 33-32 33H71q-32 0-32-33Z M39 95H17v15h23m141-15h22v15h-23 M34 83q2-13 31-16h90q29 3 31 16 M94 67v-9q16-12 32 0v9 M77 54q16-12 0-26t0-19m34 32q16-12 0-26m34 39q16-12 0-26t0-19"/></svg></div><div class="hr">9:30</div><h3>Sauces</h3><p>Beef and pork ragù goes on the stove for an eight-hour simmer.</p></div>
+  <div class="slide"><div class="swatch doors" aria-hidden="true"><svg viewBox="0 0 220 150" data-h-parallax><path d="M35 135V73a40 40 0 0 1 80 0v62m-69 0V73a29 29 0 0 1 58 0v62m-29-89v89m-29-42h58m19 42h74 M152 135v-32h16v32 M160 95q-12-5 0-22 12 17 0 22Z M26 135h96 M133 44l8-8m19 1V24m19 20 8-8"/></svg></div><div class="hr">17:30</div><h3>Doors</h3><p>Candles lit, wine open, the dining room starts to fill.</p></div>
+  <div class="slide"><div class="swatch dessert" aria-hidden="true"><svg viewBox="0 0 220 150" data-h-parallax><path d="m47 60 62-32 64 32v50H47Z m0 0h126 M47 76h126M47 92h126 M33 97c-40 20 6 35 77 35s117-15 77-35"/><path d="M87 48h1m20-7h1m11 10h1m21 0h1" stroke-width="5"/></svg></div><div class="hr">22:30</div><h3>Last plate</h3><p>The final tiramisù leaves the pass. Tomorrow, the same again.</p></div>
 </div></div></section>
 <section class="reserve" id="reserve"><div class="wrap">
   <h2 class="h2" data-split="words">Keep a seat for me</h2>
   <p data-reveal="up">Book up to 30 days ahead. Walk-ins welcome at the bar.</p>
-  <a class="pill" href="#" data-magnetic>Reserve a table</a>
+  <a class="pill" href="tel:+15035550142" data-magnetic>Call (503) 555-0142</a>
 </div></section>
 <div class="wrap info" data-stagger="0.1"><div><h4>Find us</h4><p>118 Alder Street<br>Portland, OR</p></div><div><h4>Hours</h4><p>Tue to Sun, 5pm to 10:30pm<br>Closed Mondays</p></div><div><h4>Private dinners</h4><p>The whole room seats 28.<br>Ask about buyouts.</p></div></div>
 </main>
@@ -166,18 +181,39 @@ footer{padding:0 0 40px;color:#9DA08E;font-size:14px}
 <script>
 // tabs (works with or without motion)
 const tabs=[...document.querySelectorAll('[role=tab]')];
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select((i+1)%tabs.length,true);if(e.key==='ArrowLeft')select((i-1+tabs.length)%tabs.length,true);});});
-function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=j!==i;if(j===i&&window.gsap&&!Kit.reduce){gsap.from(p.children,{y:24,autoAlpha:0,duration:.7,ease:'expo.out',stagger:.06});}});if(focus)tabs[i].focus();}
+const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>select(i));
+  tab.addEventListener('keydown',event=>{
+    const next={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+    if(next===undefined)return;
+    event.preventDefault();
+    select(next);
+    tabs[next].focus();
+  });
+});
+function select(i){
+  if(tabs[i].getAttribute('aria-selected')==='true')return;
+  tabs.forEach((tab,j)=>{
+    tab.setAttribute('aria-selected',i===j);
+    tab.tabIndex=i===j?0:-1;
+    panels[j].hidden=i!==j;
+  });
+  if(window.gsap&&!window.Kit?.reduce)gsap.fromTo(panels[i].children,{y:12,opacity:0},{y:0,opacity:1,duration:.4,stagger:.035,overwrite:true,clearProps:'transform,opacity'});
+  window.ScrollTrigger?.refresh();
+}
 Kit.ready((gsap,K)=>{
-  if(K.reduce)return;
+  if(K.reduce||!gsap)return;
   gsap.from('#plate',{scale:.6,rotate:-40,autoAlpha:0,duration:1.6,ease:'expo.out',delay:.2});
   gsap.from('.ring',{autoAlpha:0,duration:1.2,delay:.6});
   gsap.from('.float',{scale:0,duration:1.2,ease:'back.out(2)',stagger:.12,delay:.8});
   gsap.to('.f1',{y:-18,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
   gsap.to('.f2',{y:14,rotate:10,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
   gsap.to('.f3',{y:-10,duration:2.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
-  if(K.fine){const st=document.querySelector('.stage');const px=gsap.quickTo('#plate','x',{duration:1,ease:'power3'}),py=gsap.quickTo('#plate','y',{duration:1,ease:'power3'});
-    window.addEventListener('pointermove',e=>{px((e.clientX/innerWidth-.5)*-30);py((e.clientY/innerHeight-.5)*-30);});}
+  if(K.fine){const px=gsap.quickTo('#plate','x',{duration:1,ease:'power3'}),py=gsap.quickTo('#plate','y',{duration:1,ease:'power3'});
+    const hero=document.querySelector('.hero-shell');
+    hero.addEventListener('pointermove',e=>{px((e.clientX/innerWidth-.5)*-30);py((e.clientY/innerHeight-.5)*-30);});
+    hero.addEventListener('pointerleave',()=>{px(0);py(0);});}
   gsap.to('#plate svg',{rotate:40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 });
 </script>

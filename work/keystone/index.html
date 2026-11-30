@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A fictional Minneapolis roofing and exterior contractor. Demo site by Overture.">
+<title>Keystone Roofing &amp; Exteriors | Minneapolis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23102239'/%3E%3Cpath d='m5 19 11-9 11 9M10 17v9h12v-9' fill='none' stroke='%23ff9254' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+:root{--navy:#102239;--sheet:#152C47;--blue:#ABC7E2;--orange:#FF9254;--white:#F4F7FB;--ink:#162C43;--rule:#CEDAE5;--display:"Barlow Condensed",sans-serif}
+body{background:radial-gradient(ellipse 75% 640px at 68% 280px,#203E60 0,transparent 82%) no-repeat,var(--navy);color:var(--white);font:400 17px/1.55 "IBM Plex Sans",sans-serif}
+.wrap{width:min(1280px,90vw);margin-inline:auto}
+.demo-bar{position:fixed;inset:auto 12px 12px auto;z-index:90;padding:8px 13px;background:var(--navy);color:var(--white);border:1px solid #7695B4;border-radius:99px;text-decoration:none;font-size:12px;font-weight:600}
+.demo-bar:hover{background:var(--orange);color:var(--navy)}
+.nav{min-height:83px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #6285a955}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:700;line-height:1}
+.brand svg{width:39px;height:39px;color:var(--orange);border:1px solid #7fa6ce80;padding:6px}
+.brand strong{display:block;font-size:29px;font-weight:700;letter-spacing:.04em}
+.brand small{display:block;margin-top:3px;color:var(--blue);font:500 10px/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.nav ul{display:flex;gap:clamp(15px,3vw,42px)}
+.nav a:not(.button):hover{color:var(--orange)}
+.nav li a{text-decoration:none;font-size:15px;font-weight:500}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;background:var(--orange);color:var(--navy);border:1px solid var(--orange);text-decoration:none;font-weight:700;line-height:1.3}
+.button:hover{background:#FFC09A;border-color:#FFC09A}
+.button:focus-visible,.demo-bar:focus-visible{outline-color:var(--orange)}
+.button.secondary{color:var(--white);background:transparent;border-color:#8099B5}
+.button.secondary:hover{border-color:var(--white)}
+.hero{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(28px,5vw,76px);align-items:center;padding-block:clamp(55px,8vw,122px)}
+.district{color:var(--blue);font-size:14px;font-weight:500;display:flex;align-items:center;gap:9px;margin-bottom:20px}
+.district::before{content:"";width:9px;height:9px;background:var(--orange);transform:rotate(45deg)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.94}
+h1{font-size:clamp(75px,8.2vw,130px);letter-spacing:-.026em}
+h1 span{color:var(--orange)}
+.lede{color:#D0DEEC;max-width:36ch;margin:24px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.blueprint{position:relative;background-color:#14304E;background-image:linear-gradient(#7899BA20 1px,transparent 1px),linear-gradient(90deg,#7899BA20 1px,transparent 1px),linear-gradient(#7899BA2d 1px,transparent 1px),linear-gradient(90deg,#7899BA2d 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;border:1px solid #7899BA8c;padding:13px 15px}
+.blueprint::before,.blueprint::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--orange);border-style:solid;pointer-events:none}
+.blueprint::before{top:-1px;left:-1px;border-width:2px 0 0 2px}.blueprint::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.blueprint svg{width:100%;height:auto}
+.sheet-head,.blueprint figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#D0DEEC;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.blueprint figcaption{border-top:1px solid #7899BA8c;padding-top:12px}
+.sheet-head strong,.blueprint figcaption strong{color:var(--orange);font-weight:600}
+.stats{border-block:1px solid #6285a966;display:grid;grid-template-columns:repeat(3,1fr)}
+.stats div{display:flex;flex-direction:column;padding:23px clamp(12px,3vw,42px);border-right:1px solid #6285a966}
+.stats div:first-child{padding-left:0}.stats div:last-child{border-right:0}
+.stats dd{order:-1;font:700 clamp(37px,5vw,72px)/1 var(--display);color:var(--orange)}
+.stats dt{margin-top:6px;color:var(--blue);font-size:14px}
+.block{padding-block:clamp(65px,9vw,130px)}
+.light{background:var(--white);color:var(--ink)}
+h2{font-size:clamp(56px,7.4vw,112px);letter-spacing:-.025em}
+.service-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:40px}
+.service-head p{max-width:40ch;color:#3D566D}
+.services{border-top:2px solid var(--ink)}
+.services li{display:grid;grid-template-columns:.9fr 1.2fr .65fr;align-items:baseline;gap:20px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.services h3{font-size:clamp(31px,3.3vw,48px)}
+.services p{color:#3D566D}
+.services strong{text-align:right;font-size:15px}
+.case{background:var(--sheet)}
+.case-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,6vw,88px);align-items:center}
+.case p{color:#C9DCEC;margin-top:22px;max-width:36ch}
+.case .detail{color:var(--orange);font-size:14px;font-weight:600}
+.compare{--position:50%;position:relative;overflow:hidden;background:#B4C9D8;border:1px solid #C7D7E4;color:var(--navy);isolation:isolate}
+.compare svg{width:100%;height:auto}
+.compare .after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+.compare .flag{position:absolute;top:12px;padding:4px 9px;background:var(--navy);color:#fff;font-size:13px;font-weight:600}
+.flag.new{left:12px}.flag.old{right:12px}
+.divider{position:absolute;inset:0 auto 0 var(--position);width:2px;background:#fff;pointer-events:none}
+.grip{position:absolute;left:50%;top:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);font-size:22px;font-weight:700}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.compare:focus-within{outline:3px solid var(--orange);outline-offset:5px}
+.case figcaption{color:#C9DCEC;font-size:13px;margin-top:14px}
+.quote-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,8vw,115px);align-items:start}
+.quote-grid p{margin-top:18px;max-width:39ch;color:#3D566D}
+.quote-grid address{margin-top:27px;font-style:normal}
+.quote-grid address a{font-weight:700}
+form{border-top:3px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+label{font-size:14px;font-weight:600}
+form input,form select,form textarea{display:block;width:100%;min-width:0;margin-top:6px;padding:11px 12px;border:1px solid #879EB3;background:#fff;font-weight:400}
+form textarea{resize:vertical}
+.wide{grid-column:1/-1}
+form .button{justify-self:start;background:var(--ink);border-color:var(--ink);color:#fff}
+form .button:hover{background:#2D4E70}
+form .button:focus-visible{outline-color:var(--ink)}
+.quote-grid .status{margin:0;padding:12px;border-left:3px solid var(--ink)}
+footer{padding:30px 0 73px;color:#C9DCEC;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:840px){
+  .nav{min-height:72px}.nav nav{display:none}
+  .hero,.case-grid,.quote-grid{grid-template-columns:1fr}
+  .hero{padding-block:42px 28px;gap:34px}
+  .blueprint{max-width:620px}
+  h1{font-size:clamp(70px,13vw,105px)}
+  .services li{grid-template-columns:1fr auto;gap:8px 12px}
+  .services p{grid-area:2/1/auto/-1}
+}
+@media(max-width:520px){
+  .brand svg{width:32px;height:32px}.brand strong{font-size:25px}.brand small{font-size:9px}
+  .nav .button{padding:10px 11px;font-size:13px}
+  .hero .button{padding-inline:15px;font-size:15px}
+  .lede{margin-block:17px 21px}
+  .blueprint{padding:9px 10px}.sheet-head,.blueprint figcaption{font-size:9px}
+  .stats dt{font-size:12px}.stats dd{font-size:35px}.stats div{padding-block:17px}
+  .service-head,form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+  <header class="nav wrap">
+    <a class="brand" href="#"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 19 16-13 16 13M8 16v14h20V16M15 30V20h6v10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><strong>Keystone</strong><small>Roofing &amp; Exteriors</small></span></a>
+    <nav aria-label="Main"><ul role="list"><li><a href="#services">Services</a></li><li><a href="#project">Our work</a></li><li><a href="#quote">Contact</a></li></ul></nav>
+    <a class="button" href="#quote" data-magnetic>Get a quote</a>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap">
+      <div>
+        <p class="district">Minneapolis &amp; the west metro</p>
+        <h1 data-split-load="chars" data-split-stagger=".02">Built for<br><span>what’s next.</span></h1>
+        <p class="lede" data-reveal="up" data-load data-reveal-delay=".2">Roof repairs, full replacements and gutters built for Minnesota weather. Get a written estimate before work starts.</p>
+        <div class="actions" data-reveal="up" data-load data-reveal-delay=".35"><a class="button" href="#quote" data-magnetic>Request an estimate</a><a class="button secondary" href="#project">See a roof rebuild</a></div>
+      </div>
+      <figure class="blueprint">
+        <div class="sheet-head"><strong>Fig. A</strong><span>Residential roofing</span></div>
+        <svg viewBox="0 0 670 478" aria-hidden="true">
+          <g fill="none" stroke="#83A8CD" stroke-width="1" opacity=".68">
+            <path d="M58 119v293m550-293v293M45 376h580M73 106h527m-527-6v12m527-12v12M242 37v370m150-340v339M88 219H36v132h52m-55-132h8m-8 132h8m87 52h433m-433-5v10m433-10v10" stroke-dasharray="4 5"/>
+            <path d="M520 135h62l29-29m-477 142-38 28H63m455 44 45 21h52"/>
+          </g>
+          <g font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="500" fill="#C7DCF1">
+            <text x="283" y="101">42′–0″ overall</text><text x="571" y="101">Ridge vent</text>
+            <text x="56" y="291">Flashing</text><text x="532" y="357">Drip edge</text><text x="268" y="423">South elevation</text>
+          </g>
+          <svg width="670" height="478" viewBox="0 0 670 478" data-draw fill="none" stroke-linejoin="round" stroke-linecap="round" style="width:670px;height:478px;max-width:none">
+            <g stroke="#D8EBFF" stroke-width="2">
+              <path d="m91 229 151-111 151 111h-17L242 132 108 229Z"/><path d="M108 229v130h266V229m0 0h210l-72-77H290M532 166l62 67H375m209 0v126H374M80 359h521v10H80Z"/>
+              <path d="M135 339v-84h125v84Zm7-7v-70h111v70Zm55-70v70m-55-35h111M288 359V252h59v107m-50 0v-98h41v98m-9-51h1"/>
+              <path d="M403 359v-94h149v94m-142 0v-86h135v86m-135-64h135m-135 21h135m-135 21h135M221 195v-14a21 21 0 0 1 42 0v14Zm7-7v-7a14 14 0 0 1 28 0v7Zm14-21v21m-14-8h28"/>
+              <path d="M471 152v-36h29v36m-34-36v-9h39v9Zm9 15h20m-11 8h16"/>
+            </g>
+            <g stroke="#729CC2" stroke-width="1">
+              <path d="M120 238h244m-255 8h265m-264 11h20m135 0h17m70 0h21m-265 15h20m137 0h17m70 0h21m-265 15h20m137 0h17m70 0h21m-265 15h20m137 0h17m70 0h21m-265 15h20m137 0h17m70 0h21m-265 15h20m137 0h17m70 0h21m-265 15h174m70 0h21"/>
+              <path d="M385 244h189m-189 11h189m-258-85h198m-179 17h195m-176 17h190m-169 13h182"/>
+            </g>
+            <g stroke="#FF9254" stroke-width="2.6">
+              <path d="M91 225 242 114l151 111h192M287 148h226l74 78"/><path d="M132 228h-22m424 0h-24"/><circle cx="519" cy="136" r="3"/>
+            </g>
+          </svg>
+          <g fill="none" stroke="#FF9254"><circle cx="598" cy="62" r="16"/><path d="M598 40v44m-22-22h44m-27 5 5-16 5 16-5-4Z"/></g>
+        </svg>
+        <figcaption><span>Elevation drawing · ¼″ scale</span><strong>Sheet R–01</strong></figcaption>
+      </figure>
+    </section>
+    <dl class="stats wrap">
+      <div><dt>Roofs replaced</dt><dd data-count="286">286</dd></div>
+      <div><dt>Years in the Twin Cities</dt><dd data-count="18">18</dd></div>
+      <div><dt>Workmanship warranty</dt><dd data-count="10" data-count-suffix=" yr">10 yr</dd></div>
+    </dl>
+<section class="block light" id="services"><div class="wrap">
+  <div class="service-head"><h2 data-split="lines">Roofing &amp; exteriors</h2><p>We work on homes in Minneapolis, St. Louis Park, Edina and Golden Valley. You’ll know what we found, what we recommend and what it costs.</p></div>
+  <ul class="services" role="list">
+    <li><h3>Leak repair</h3><p>Track the leak, replace damaged flashing and seal the entry point.</p><strong>From $450</strong></li>
+    <li><h3>Roof replacement</h3><p>Full tear-off, ice-and-water shield and architectural shingles.</p><strong>From $9,800</strong></li>
+    <li><h3>Seamless gutters</h3><p>Made on site to fit your roofline, with oversized downspouts.</p><strong>From $14 / ft</strong></li>
+  </ul>
+</div></section>
+<section class="case block" id="project"><div class="wrap case-grid">
+  <div><h2 data-split="lines">A roof rebuilt.</h2><p>A hail-damaged roof in St. Louis Park. We replaced the flashing and shingles and added a continuous ridge vent.</p><p class="detail">Sample project · 2 days · $12,400</p></div>
+  <figure>
+    <div class="compare">
+      <svg viewBox="0 0 640 370" aria-hidden="true">
+        <defs>
+          <pattern id="old-shingles" width="36" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h36M0 8h36M8 0v8m17 0v8" stroke="#534344" stroke-width="1" fill="none"/></pattern>
+          <pattern id="new-shingles" width="36" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h36M0 8h36M8 0v8m17 0v8" stroke="#8EA2AE" stroke-opacity=".45" stroke-width="1" fill="none"/></pattern>
+          <g id="cottage"><path d="M0 311q145-36 257 0t383-3v62H0Z" fill="#78917F"/><path d="M68 166v151h504V166L320 120Z" fill="#F0EBDD" stroke="#314557" stroke-width="3"/><path d="M77 188h484m-484 15h484m-484 15h484m-484 15h484m-484 15h484m-484 15h484m-484 15h484m-484 15h484" stroke="#C9C2AF" stroke-width="1.5"/><path d="M112 229h79v56h-79Zm337 0h79v56h-79Z" fill="#A4BCC9" stroke="#314557" stroke-width="4"/><path d="M151 229v56m337-56v56m-376-28h79m258 0h79" stroke="#F5F1E7" stroke-width="4"/><path d="M287 317v-85h66v85Z" fill="#4E6679" stroke="#314557" stroke-width="4"/><path d="M342 277h3m-67 40h84" stroke="#F0EBDD" stroke-width="3"/></g>
+          <path id="roof" d="M45 177 155 82h330l110 95Z"/>
+        </defs>
+        <path fill="#B9C6CC" d="M0 0h640v370H0Z"/><use href="#cottage"/>
+        <use href="#roof" fill="#9D796A"/><use href="#roof" fill="url(#old-shingles)"/><path d="M46 177h548" stroke="#544446" stroke-width="5"/>
+        <path d="m178 111 5-5 7 3-5 6Zm211 34 7-5 5 4-6 5Zm-70-44 5-6 9 4-5 5Zm131 21 7-7 8 4-7 5Zm-219 32 4-6 10 1-2 7Zm-90 4 7-4 4 5-6 4Zm355-5 8-5 4 7-7 1Z" fill="#5A4745"/>
+      </svg>
+      <svg class="after" viewBox="0 0 640 370" aria-hidden="true">
+        <path fill="#ACD0E8" d="M0 0h640v370H0Z"/><use href="#cottage"/>
+        <use href="#roof" fill="#3C5266"/><use href="#roof" fill="url(#new-shingles)"/>
+        <path d="M46 177h548m-435-96h321" stroke="#223442" stroke-width="6"/>
+      </svg>
+      <span class="flag new">After</span><span class="flag old">Before</span>
+      <span class="divider" aria-hidden="true"><span class="grip">↔</span></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Roof comparison: percentage of rebuilt roof shown" aria-describedby="compare-help">
+    </div>
+    <figcaption id="compare-help">Drag the handle or use the arrow keys to compare the two roofs.</figcaption>
+  </figure>
+</div></section>
+<section class="block light" id="quote"><div class="wrap quote-grid">
+  <div><h2 data-split="lines">Tell us what you need.</h2><p>Site visits are free. We’ll look at the roof, check the flashing and send an itemized estimate.</p><address><a href="tel:+16125550174">(612) 555-0174</a><br>Mon–Fri, 7am–5pm · Sat, 8am–noon</address></div>
+  <form id="estimate">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>ZIP code<input name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" title="Enter a five-digit ZIP code" required></label>
+    <label>What needs work?<select name="service" required><option value="">Choose a service</option><option>Roof repair</option><option>Roof replacement</option><option>Gutters</option><option>Not sure yet</option></select></label>
+    <label class="wide">Tell us about the job<textarea name="project" rows="3"></textarea></label>
+    <button class="button wide" type="submit">Request my estimate</button>
+    <div class="wide" role="status"><p class="status" hidden>Demo complete. No estimate request was sent.</p></div>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Keystone Roofing &amp; Exteriors is a fictional business. Demo site by Overture.</span><a href="/">Overture Studio</a></div></footer>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+<script>
+const compare=document.querySelector('.compare');
+const range=compare.querySelector('input');
+range.addEventListener('input',()=>compare.style.setProperty('--position',range.value+'%'));
+const estimate=document.querySelector('#estimate');
+estimate.addEventListener('submit',event=>{
+  event.preventDefault();
+  estimate.querySelector('.status').hidden=false;
+});
+</script>
+</body>
+</html>
