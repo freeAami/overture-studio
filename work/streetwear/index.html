@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Fictional streetwear and small-run goods in Kyoto, Japan.">
+<title>Hibiki Goods — Demo by Overture</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+
+:root{--green:#276f23;--lime:#ffef69;--pill:#ffed62;--pill-ink:#143916}body{background:var(--green);color:#fff8bf;font:16px/1.45 "Karla",sans-serif}a{text-underline-offset:4px}.wrap{width:min(1300px,calc(100% - 7vw));margin:auto}.nav{display:flex;justify-content:space-between;align-items:start;z-index:3;position:absolute;inset:15px 0 auto;gap:12px}.nav b{background:var(--lime);color:#153d16;padding:6px 9px;transform:rotate(-4deg)}.nav nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:13px;background:#17461be8;color:var(--lime);padding:6px 12px;font-weight:760}.hero{position:relative;isolation:isolate;min-height:min(760px,90svh);display:grid;align-items:center;overflow:clip}.hero picture{display:contents}.hero img{position:absolute;inset:0 0 0 auto;width:67%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;clip-path:polygon(6% 0,100% 0,100% 95%,93% 96%,87% 100%,70% 97%,58% 100%,43% 96%,34% 99%,18% 95%,0 100%,4% 60%,0 40%)}.hero::after{content:"";inset:0;position:absolute;z-index:-1;background:linear-gradient(90deg,#1a5119 0%,#1b4e1cad 38%,transparent 67%)}.hero .wrap{padding:96px 0 55px}.hero h1{font:550 italic clamp(68px,11.5vw,178px)/.75 "Anybody",sans-serif;letter-spacing:-.085em;transform:rotate(-7deg);transform-origin:0 70%;margin:14px 0 32px;color:var(--lime);max-width:6ch;text-shadow:3px 3px #19491b}.hero p{font-size:18px;max-width:25ch}.primary{display:inline-block;padding:9px 16px;margin-top:17px;background:var(--lime);color:#153b15;font-weight:850;text-decoration:none;box-shadow:4px 4px 0 #173518}.primary:focus-visible{outline-color:white}
+.drop{padding:32px 0 65px}.drop header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-block:1px solid #ffef6973;padding:10px 0}.drop h2,.visit h2{font:900 clamp(34px,6vw,88px)/.92 "Anybody",sans-serif;letter-spacing:-.05em}.spread{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:25px;padding:22px 0}.spread img{width:100%;height:auto}.shop-photo{transform:rotate(3deg);clip-path:polygon(5% 1%,100% 0,97% 98%,0 100%)}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.products img{aspect-ratio:1;object-fit:cover;mix-blend-mode:normal;border:2px solid #165719}.products figure:nth-child(2){transform:rotate(-4deg)}.products figcaption{margin-top:8px;color:#fff8bf}.products b{display:block}.visit{isolation:isolate;position:relative;min-height:365px;display:grid;align-items:center;background:#14471a}.visit img{position:absolute;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;z-index:-2}.visit::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#14471a 45%,transparent)}.visit p{margin-top:9px;max-width:29ch}footer{padding:21px 0 70px;border-top:6px solid #e6422c}.demo-bar{position:fixed;z-index:6;bottom:12px;right:12px;border-radius:99px;padding:8px 13px;background:var(--pill,#f5eee1);color:var(--pill-ink,#171513);font-size:12px;font-weight:750;text-decoration:none}
+@media(max-width:620px){.hero{min-height:635px;align-items:end}.hero img{width:100%;object-position:50% 35%;clip-path:polygon(0 0,100% 0,100% 98%,70% 96%,51% 100%,30% 96%,0 99%)}.hero::after{background:linear-gradient(0deg,#17441a,#154318ad 50%,#10170910 88%)}.hero h1{font-size:clamp(61px,17vw,90px)}.spread{grid-template-columns:1fr}.products{gap:5px;font-size:13px}.shop-photo{max-width:75%;justify-self:end}.visit img{width:75%}.visit::after{background:linear-gradient(90deg,#14471a 16%,#14471a62)}}
+
+.shop-photo{overflow:clip}.spread{overflow:clip;padding-right:10px}
+@media(min-width:621px){.hero img{object-position:center 24%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav wrap"><b>HIBIKI / KYOTO</b><nav aria-label="Main"><a href="#drop">The drop</a><a href="#visit">Shop</a></nav></header>
+<main id="main">
+<section class="hero" aria-labelledby="title"><picture><source media="(max-width:620px)" srcset="img/hero-mobile.webp"><img src="img/hero.webp" alt="" width="1000" height="1500" fetchpriority="high"></picture><div class="wrap"><h1 id="title">Good lines Kyoto.</h1><p>Small-run streetwear from a shop off the canal.</p><a href="#drop" class="primary">See the summer drop</a></div></section>
+<section class="drop wrap" id="drop"><header><h2 data-split="lines">The summer drop</h2><p>Printed in Kyoto.</p></header>
+  <div class="spread"><div class="products"><figure><img src="img/tee.webp" alt="White tee printed with a red and green mask" width="560" height="560" loading="lazy"><figcaption><b>Mask Tee</b> ¥4,800</figcaption></figure><figure><img src="img/shorts.webp" alt="White shorts with red dots" width="560" height="560" loading="lazy"><figcaption><b>Dot Shorts</b> ¥6,200</figcaption></figure><figure><img src="img/cap.webp" alt="Forest green cap with a gold H" width="560" height="560" loading="lazy"><figcaption><b>Canal Cap</b> ¥3,600</figcaption></figure></div><figure class="shop-photo" data-clip="left"><img src="img/shop.webp" alt="A visitor outside a wood-front shop in Kyoto" width="960" height="640" loading="lazy"></figure></div>
+</section>
+<section class="visit" id="visit"><img src="img/lane.webp" alt="" width="720" height="1080" loading="lazy"><div class="wrap"><h2>Come by.</h2><p>Hibiki Goods · Higashiyama, Kyoto<br>Thu–Mon, noon–7pm. Sizes XS–XXL available to try on.</p></div></section>
+</main>
+<footer class="wrap">Hibiki Goods is a fictional business. This website is a demo by Overture.</footer>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+
+</body>
+</html>

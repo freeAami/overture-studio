@@ -10,7 +10,7 @@ PAGES = {
     "storefront": ("/", ".hero a"),
     **{name: (f"/work/{name}/", ".hero a") for name in (
         "ironside", "lume", "keystone", "clearline", "forge", "harlow",
-        "outfitter", "travel", "planetarium", "arcade",
+        "outfitter", "travel", "planetarium", "arcade", "bags", "streetwear", "hotel", "florist",
     )},
     "thank-you": ("/thank-you.html", "main a"),
     "404": ("/404.html", "main a"),
@@ -128,6 +128,13 @@ with sync_playwright() as playwright:
                     page.get_by_role("button", name="Previous game").focus()
                     page.keyboard.press("Enter")
                     assert page.locator(".game-name").text_content() == "Neon Turn"
+                elif slug == "bags":
+                    sling = page.get_by_role("button", name="Sling")
+                    sling.focus()
+                    page.keyboard.press("Space")
+                    assert sling.get_attribute("aria-pressed") == "true"
+                    assert page.locator(".showcase h2").text_content() == "Sling"
+                    assert page.locator(".product").get_attribute("alt") == "Olive crossbody sling bag"
                 if motion == "reduce":
                     assert page.get_by_role("heading", level=1).is_visible()
                     assert not page.locator(".pin-spacer").count()
