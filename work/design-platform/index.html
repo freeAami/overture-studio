@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Clickpop — Creative software platform, a fictional demo by Overture Studio.">
+<title>Clickpop — Creative software platform</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#c3e9ff;--ink:#15233e;--panel:#f2f5fc;--accent:#dbff5c;--on-accent:#172500;--display:"Anybody",sans-serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero h1{text-transform:uppercase;font-style:italic;line-height:.81;max-width:8ch;font-weight:900}.hero .wrap{padding-block:62px}.stage h2{text-transform:uppercase}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero.shade::after{background:linear-gradient(90deg,#a5ecfd 2%,#a5ecfd9b 35%,transparent 64%)}.hero h1{color:#48287e;text-shadow:3px 3px #eec4ff}.hero .tag,.hero .intro{background:#d3f5ff;padding:7px}.hero .cta{border-radius:100px;border:2px solid #172500}.stage{border-top:8px solid #c7fd30}.stage article{border:1px solid #8c78e2;border-radius:18px;overflow:hidden;padding:12px}.stage .crop{border-radius:10px}@media(max-width:650px){.hero.shade::after{background:linear-gradient(0deg,#d8f5ff,#a5ecfdad 41%,transparent 88%)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Clickpop</a><nav aria-label="Main"><a href="#first">See the tools</a><a href="#second">Plans</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero bold shade"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Clickpop / Design suite</p><h1>Create<br>without<br>limits.</h1><p class="intro">Make a layout, try a new color, and keep your good ideas in one place.</p><a class="cta" href="#first">See the tools <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">See the tools / 01</p><h2 data-split="lines">Turn ideas into reality</h2><p class="copy">Color tools, ready-made compositions and a shared workspace for small teams.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/playback-small.webp"><img class="visual crop" src="img/playback.webp" alt="Retro handheld player with a violet disc and glossy pink tubes" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Build in layers</h3><p>Begin from a layout or from a blank screen.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/mobile-small.webp"><img class="visual crop" src="img/mobile.webp" alt="Transparent lavender phone and a lime pointer" width="1024" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Design anywhere</h3><p>Preview on a phone before sending a project link.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Plans / 02</p><h2 data-split="lines">A plan to start</h2><p class="copy">Try up to three sample projects for free. The fictional Studio plan is $14 per month.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Clickpop</strong><p>Fictional creative software platform · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

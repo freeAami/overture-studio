@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Rough Bloom — Independent art school, a fictional demo by Overture Studio.">
+<title>Rough Bloom — Independent art school</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#e6e8e1;--ink:#161419;--panel:#efeae7;--accent:#1f1623;--on-accent:#fff;--display:"Anybody",sans-serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:center}.hero h1{text-transform:uppercase;line-height:.83}.hero .visual{transform:rotate(-2deg);aspect-ratio:1;object-fit:cover;border:5px solid var(--paper,#fff)}.stage .tiles{gap:12px}.stage article{border-block:3px solid currentColor; padding:11px}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero{background:linear-gradient(118deg,#93ced3 0 44%,#ffc5cb 44% 63%,#e6e8e1 63%)}.hero h1{font-style:italic;transform:rotate(-4deg)}.hero .intro{background:#f0eae6;padding:8px}.stage .crop{object-fit:contain}.stage article:nth-child(2){margin-top:30px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Rough Bloom</a><nav aria-label="Main"><a href="#first">Workshops</a><a href="#second">Visit</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero zine"><div class="wrap"><div class="lead"><p class="tag">Independent art room / 01</p><h1>ROUGH<br>BLOOM</h1><p class="intro">A small art room for making work out of whatever is at hand.</p><a class="cta" href="#first">Workshops <span aria-hidden="true">↗</span></a></div><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="visual" src="img/hero.webp" alt="A torn-paper fashion collage and cutout model" width="1536" height="1024" fetchpriority="high" decoding="async"></picture></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Workshops / 01</p><h2 data-split="lines">Make a little noise</h2><p class="copy">A hands-on program in collage, drawing, and printed images.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/portrait-small.webp"><img class="visual crop" src="img/portrait.webp" alt="Brush-grain photocopied fashion portrait" width="1024" height="1536" loading="lazy" decoding="async"></picture><div class="caption"><h3>The copier is a camera</h3><p>Two-hour zine lab · $28.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/works-small.webp"><img class="visual crop" src="img/works.webp" alt="A triptych of sculptural black silhouettes" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Form in scraps</h3><p>An evening silhouette workshop · $32.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Visit / 02</p><h2 data-split="lines">Open studio</h2><p class="copy">Friday, 5–9 pm; Saturday, noon–6 pm. Bring scissors and one image you can cut up.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Rough Bloom</strong><p>Fictional independent art school · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

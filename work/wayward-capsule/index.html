@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Wayward Terminal — Travel apparel shop, a fictional demo by Overture Studio.">
+<title>Wayward Terminal — Travel apparel shop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#f0e8cf;--ink:#221d1b;--panel:#f9e4dd;--accent:#b3275b;--on-accent:#fff;--display:"Anton",sans-serif;--weight:400}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:center}.hero h1{text-transform:uppercase;line-height:.83}.hero .visual{transform:rotate(-2deg);aspect-ratio:1;object-fit:cover;border:5px solid var(--paper,#fff)}.stage .tiles{gap:12px}.stage article{border-block:3px solid currentColor; padding:11px}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero{background:linear-gradient(62deg,#e7e2cb 62%,#bfd6e3 62%)}.hero .visual{aspect-ratio:1.25;border:9px solid #f8f0d6}.hero h1{font-size:clamp(60px,12vw,172px)}.stage .crop{object-fit:contain}.stage article:nth-child(2){background:#dbebaa}.closing{background:#b4d5e8}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Wayward Terminal</a><nav aria-label="Main"><a href="#first">The capsule</a><a href="#second">Shop hours</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero zine"><div class="wrap"><div class="lead"><p class="tag">Wayward / Capsule 01</p><h1>TAKE THE<br>LONG WAY.</h1><p class="intro">Slip an extra layer in the bag. The flight can wait.</p><a class="cta" href="#first">The capsule <span aria-hidden="true">↗</span></a></div><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="visual" src="img/hero.webp" alt="Fictional traveler in blue beside a small airplane and luggage" width="1536" height="1024" fetchpriority="high" decoding="async"></picture></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">The capsule / 01</p><h2 data-split="lines">Just landed</h2><p class="copy">A four-piece travel capsule in sky blue, rose and olive.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/travel-small.webp"><img class="visual crop" src="img/travel.webp" alt="Traveler stepping down in a cream top with an overnight bag" width="1024" height="1536" loading="lazy" decoding="async"></picture><div class="caption"><h3>Field notes 01</h3><p>For the trip between terminals.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/products-small.webp"><img class="visual crop" src="img/products.webp" alt="Pale blue shoe, green pin, pink shorts and olive cap" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>The four pieces</h3><p>Sneaker $82 · pin $9 · shorts $46 · cap $30.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Shop hours / 02</p><h2 data-split="lines">Stay updated</h2><p class="copy">Sample shop opens Friday–Sunday, noon–7 pm. Next capsule ships in May.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Wayward Terminal</strong><p>Fictional travel apparel shop · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Ruby Vale — Fashion director portfolio, a fictional demo by Overture Studio.">
+<title>Ruby Vale — Fashion director portfolio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#110a0a;--ink:#fff4ec;--panel:#200b0d;--accent:#fbc6c4;--on-accent:#310f15;--display:"Archivo",sans-serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{min-height:680px;align-items:start}.hero h1{text-align:center;font-size:clamp(52px,13vw,180px);line-height:.78;text-transform:uppercase}.hero .lead{min-height:565px;display:grid;align-content:space-between;justify-items:start}.hero .tag{margin-bottom:0}.stage .tiles{gap:10px}.stage .crop{aspect-ratio:16/9}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero.shade::after{background:linear-gradient(0deg,#110a0a,transparent 63%)}.hero .tag{order:1}.hero h1{order:0;justify-self:center}.hero .intro{order:2}.hero .cta{order:3}.stage article{background:#0d0a0a;border:1px solid #ce2f36;padding:9px}.stage .crop{aspect-ratio:1.55}@media(max-width:650px){.hero .lead{min-height:490px}.hero h1{font-size:clamp(49px,14vw,77px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Ruby Vale</a><nav aria-label="Main"><a href="#first">Selected projects</a><a href="#second">Contact</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero poster shade"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Ruby Vale / Art direction</p><h1>PORTFOLIO</h1><p class="intro">Fashion images built on flash, gesture and a large spot of red.</p><a class="cta" href="#first">Selected projects <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Selected projects / 01</p><h2 data-split="lines">Selected projects</h2><p class="copy">Two editorial campaigns and a red-room lighting study.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/fashion-small.webp"><img class="visual crop" src="img/fashion.webp" alt="Three fictional models in scarlet, black and cream" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Scarlet Edition</h3><p>A capsule campaign in three acts.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/eyewear-small.webp"><img class="visual crop" src="img/eyewear.webp" alt="Anonymous model wearing chunky black glasses" width="1024" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>The close-up</h3><p>A hard-flash study of shape, edge and reflections.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Contact / 02</p><h2 data-split="lines">Let’s work together</h2><p class="copy">Sample booking rates start at $1,200 for a compact editorial shoot. Project reviews Tuesday–Thursday.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Ruby Vale</strong><p>Fictional fashion director portfolio · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>
