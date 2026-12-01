@@ -1,0 +1,22 @@
+[
+  {"id":"kiln","name":"Kiln Coffee Roasters","niche":"Coffee roaster","group":"Food & drink","tags":["App showcase","Cream & olive"]},
+  {"id":"outfitter","name":"Rime Supply","niche":"Outdoor outfitter","group":"Shops","tags":["Outdoor editorial","Ice blue"]},
+  {"id":"travel","name":"Gatehouse Travel","niche":"Travel agency","group":"Places","tags":["Cinematic","Charcoal & rust"]},
+  {"id":"planetarium","name":"North Orbit","niche":"Planetarium","group":"Culture","tags":["Futuristic","Midnight blue"]},
+  {"id":"arcade","name":"Continue Club","niche":"Arcade","group":"Culture","tags":["Retro gaming","Coral & cyan"]},
+  {"id":"bags","name":"P58 Field Goods","niche":"Bag shop","group":"Shops","tags":["Product showcase","Sand & charcoal"]},
+  {"id":"streetwear","name":"Hibiki Goods","niche":"Streetwear","group":"Shops","tags":["Street editorial","Green & lime"]},
+  {"id":"hotel","name":"Hotel Arroyo","niche":"Boutique hotel","group":"Places","tags":["Editorial","Red & cream"]},
+  {"id":"florist","name":"Mosslight Floral","niche":"Florist","group":"Shops","tags":["Botanical","Teal & blue"]},
+  {"id":"artschool","name":"Spray Yard","niche":"Art school","group":"Culture","tags":["Brutalist","Black & acid green"]},
+  {"id":"rentals","name":"Pinnacle Stays","niche":"Vacation rentals","group":"Places","tags":["Glass UI","Orange & sky blue"]},
+  {"id":"tattoo","name":"Still Veil","niche":"Tattoo studio","group":"Services","tags":["Classical editorial","Black & stone"]},
+  {"id":"cocktail","name":"House of Lime","niche":"Cocktail bar","group":"Food & drink","tags":["Retro editorial","Green & orange"]},
+  {"id":"ironside","name":"Ironside","niche":"Barbershop","group":"Services","tags":["Bold typography","Navy & red"]},
+  {"id":"lume","name":"Osteria Lume","niche":"Italian restaurant","group":"Food & drink","tags":["Illustrated","Olive & gold"]},
+  {"id":"keystone","name":"Keystone","niche":"Roofing & exteriors","group":"Services","tags":["Blueprint","Navy & orange"]},
+  {"id":"clearline","name":"Clearline","niche":"Dental clinic","group":"Services","tags":["Minimal","Mint & teal"]},
+  {"id":"forge","name":"Forge","niche":"Strength gym","group":"Services","tags":["Bold typography","Charcoal & coral"]},
+  {"id":"harlow","name":"Harlow Law","niche":"Law firm","group":"Services","tags":["Editorial","Forest & brass"]},
+  {"id":"studio","name":"Overture Studio","niche":"Web design studio","group":"Services","tags":["Editorial","Ink & amber"],"path":"/studio/"}
+]

@@ -7,11 +7,11 @@ from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8765"
 PAGES = {
-    "storefront": ("/", ".hero a"),
+    "storefront": ("/studio/", ".hero a"),
     **{name: (f"/work/{name}/", ".hero a") for name in (
         "ironside", "lume", "keystone", "clearline", "forge", "harlow",
         "outfitter", "travel", "planetarium", "arcade", "bags", "streetwear", "hotel", "florist",
-        "artschool", "rentals", "tattoo", "cocktail",
+        "artschool", "rentals", "tattoo", "cocktail", "kiln",
     )},
     "thank-you": ("/thank-you.html", "main a"),
     "404": ("/404.html", "main a"),
@@ -151,6 +151,11 @@ with sync_playwright() as playwright:
                     summary.focus()
                     page.keyboard.press("Space")
                     assert summary.locator("..").evaluate("details => details.open")
+                elif slug == "kiln":
+                    page.get_by_label("Your drink").select_option(label="House drip · $3.25")
+                    page.get_by_role("button", name="Preview pickup").focus()
+                    page.keyboard.press("Enter")
+                    assert page.get_by_role("status").text_content() == "House drip would be ready in about 4 minutes at Alder St."
                 if motion == "reduce":
                     assert page.get_by_role("heading", level=1).is_visible()
                     assert not page.locator(".pin-spacer").count()

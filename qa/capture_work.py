@@ -1,6 +1,7 @@
 """Capture storefront previews with Playwright and ImageMagick. Serve the repo on port 8765 first."""
 
 from base64 import b64encode
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -9,21 +10,21 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEMOS = (
-    "ironside", "lume", "keystone", "clearline", "forge", "harlow",
-    "outfitter", "travel", "planetarium", "arcade", "bags", "streetwear", "hotel", "florist",
-    "artschool", "rentals", "tattoo", "cocktail",
-)
+SAMPLES = {
+    sample["id"]: sample.get("path", f"/work/{sample['id']}/")
+    for sample in json.loads((ROOT / "library/samples.json").read_text())
+}
 SIZE = {"width": 1440, "height": 900}
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     preview = browser.new_page(viewport=SIZE, reduced_motion="reduce")
     frame = browser.new_page(viewport=SIZE)
-    for slug in sys.argv[1:] or DEMOS:
-        if slug not in DEMOS:
+    for slug in sys.argv[1:] or SAMPLES:
+        if slug not in SAMPLES:
             raise ValueError(f"Unknown demo: {slug}")
-        response = preview.goto(f"http://127.0.0.1:8765/work/{slug}/", wait_until="networkidle")
+        url_path = SAMPLES[slug]
+        response = preview.goto(f"http://127.0.0.1:8765{url_path}", wait_until="networkidle")
         if not response or not response.ok:
             raise RuntimeError(f"Could not load the {slug} demo")
         preview.evaluate("document.fonts.ready")
@@ -38,7 +39,7 @@ with sync_playwright() as playwright:
             span{{background:#3e353a;border-radius:5px;padding:2px 40px}}
             img{{display:block;width:100%;height:864px;object-fit:contain}}
           </style>
-          <header><div class="dots"><i></i><i></i><i></i></div><span>/work/{slug}/</span></header>
+          <header><div class="dots"><i></i><i></i><i></i></div><span>{url_path}</span></header>
           <img src="data:image/png;base64,{source}" alt="">
         """)
         frame.evaluate("document.images[0].decode()")
