@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Blue Hour Rail — Japan rail travel guide, a fictional demo by Overture Studio.">
+<title>Blue Hour Rail — Japan rail travel guide</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#102036;--ink:#f4f8ff;--panel:#182c45;--accent:#e2edff;--on-accent:#132540;--display:"Archivo",sans-serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{min-height:clamp(560px,52vw,735px);text-align:center;align-items:start}.hero .wrap{height:100%;display:grid;align-items:start}.hero .lead{height:100%;display:flex;flex-direction:column;align-items:center}.hero h1{line-height:.74;margin-top:0}.hero .intro{margin-top:auto}.hero .hero-media{object-position:center}.stage .crop{aspect-ratio:2.2}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero h1{font-size:clamp(77px,24vw,335px);font-weight:900;text-shadow:0 5px 13px #0c193c}.hero .lead{justify-content:space-between}.hero .tag,.hero .intro{background:#0c254fdb;padding:7px}.hero .cta{border-radius:99px}.hero .hero-media{object-position:50% 44%}@media(max-width:650px){.hero .lead{height:100%}.hero .wrap{min-height:580px}.hero h1{font-size:clamp(67px,21vw,155px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Blue Hour Rail</a><nav aria-label="Main"><a href="#first">Discover the route</a><a href="#second">Timetable</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero behind"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Blue Hour Rail / Stop 01</p><h1>JAPAN</h1><p class="intro">A short rail itinerary for the hour when the mountain turns blue.</p><a class="cta" href="#first">Discover the route <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Discover the route / 01</p><h2 data-split="lines">One quiet stop</h2><p class="copy">Warm station lights, snow on the platform and a view of the mountain beyond the roofline.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/station-small.webp"><img class="visual crop" src="img/station.webp" alt="Warm light in a low station while snow covers the ground" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Before the last train</h3><p>Arrive at sunset and leave time to see the station after dark.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Timetable / 02</p><h2 data-split="lines">Sample timetable</h2><p class="copy">Two-night route. Suggested departure 3:20 pm; fares and times are fictional sample information.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Blue Hour Rail</strong><p>Fictional japan rail travel guide · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

@@ -58,5 +58,13 @@
   {"id":"wayward-capsule","name":"Wayward Terminal","niche":"Travel apparel shop","group":"Fashion & retail","genre":"Collage / zine","tags":["Sky blue & ticket pink"]},
   {"id":"beyond-the-form","name":"Lumen Drift","niche":"Digital design studio","group":"Creative & portfolios","genre":"Organic / sculptural","tags":["Midnight & electric ice"]},
   {"id":"forest-glass","name":"Canopy Walks","niche":"Forest nature tours","group":"Travel & places","genre":"Organic / sculptural","tags":["Forest green & frosted glass"]},
-  {"id":"brand-in","name":"Aperture Null","niche":"Future product design studio","group":"Creative & portfolios","genre":"Cyberpunk / techwear","tags":["Chrome gray & cobalt"]}
+  {"id":"brand-in","name":"Aperture Null","niche":"Future product design studio","group":"Creative & portfolios","genre":"Cyberpunk / techwear","tags":["Chrome gray & cobalt"]},
+  {"id":"web3-identity","name":"Seaglass ID","niche":"Digital identity platform","group":"Web3 & digital collectibles","genre":"Organic / sculptural","tags":["Sea glass & ivory"]},
+  {"id":"hosanna-hounds","name":"Springgate Hounds","niche":"Afghan hound hobby journal","group":"Animals & pets","genre":"Collage / zine","tags":["Turquoise & blossom pink"]},
+  {"id":"japan-hero","name":"Blue Hour Rail","niche":"Japan rail travel guide","group":"Travel & places","genre":"Cinematic / immersive","tags":["Indigo & station amber"]},
+  {"id":"noctra-observatory","name":"Umbral Observatory","niche":"Observatory and planetarium","group":"Culture & science","genre":"Luxury / gothic serif","tags":["Charcoal & cream"]},
+  {"id":"botany","name":"Timbermoss","niche":"Living botanical installations","group":"Home & outdoor services","genre":"Organic / sculptural","tags":["Moss & driftwood"]},
+  {"id":"good-mood-shop","name":"Sidewalk Pop","niche":"Streetwear shop","group":"Fashion & retail","genre":"Pop / color-blocked","tags":["Orange & ultramarine"]},
+  {"id":"north-pole-expedition","name":"White Meridian","niche":"Polar expedition journal","group":"Travel & places","genre":"Cinematic / immersive","tags":["Twilight blue & snow"]},
+  {"id":"tennis-academy","name":"Baseline Works","niche":"Tennis academy","group":"Fitness & wellness","genre":"Editorial / minimal","tags":["Court blue & chalk"]}
 ]

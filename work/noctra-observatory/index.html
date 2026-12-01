@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Umbral Observatory — Observatory and planetarium, a fictional demo by Overture Studio.">
+<title>Umbral Observatory — Observatory and planetarium</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#161514;--ink:#f5edda;--panel:#201e1c;--accent:#e9dfca;--on-accent:#1e1b17;--display:"Bodoni Moda",Georgia,serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{align-items:start}.hero h1{font-style:italic;font-weight:400;max-width:11ch}.hero .wrap{min-height:600px;display:grid;align-items:center}.stage .tiles{grid-template-columns:1fr 1fr}.stage .crop{aspect-ratio:2;filter:saturate(.55)}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero h1{text-shadow:0 2px 12px #000}.hero.shade::after{background:linear-gradient(90deg,#161514ed,transparent 85%)}.stage .caption{border-bottom-color:#9e9381}.stage .crop{aspect-ratio:1.9}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Umbral Observatory</a><nav aria-label="Main"><a href="#first">Programs</a><a href="#second">Visit</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero museum shade"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Umbral Observatory / Program 03</p><h1>Constellations<br>and absence.</h1><p class="intro">An evening on how we see the sky, and what disappears when we look away.</p><a class="cta" href="#first">Programs <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Programs / 01</p><h2 data-split="lines">Inside the dome</h2><p class="copy">A long-exposure film, then a short guided look at four objects in the night sky.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/dome-small.webp"><img class="visual crop" src="img/dome.webp" alt="Silhouette beneath a swirl of stars in a planetarium" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Dome experience</h3><p>A 24-minute film, shown at 7:30 pm.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/programs-small.webp"><img class="visual crop" src="img/programs.webp" alt="Moon, nebula, ringed planet and star cluster" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Other programs</h3><p>Three shorter tours plus a guide to the winter constellations.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Visit / 02</p><h2 data-split="lines">Night tickets</h2><p class="copy">Open Thursday–Sunday, 6–10 pm. Sample dome ticket $16; gallery-only admission $8.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Umbral Observatory</strong><p>Fictional observatory and planetarium · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>
