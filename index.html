@@ -32,11 +32,12 @@
   </section>
   <section class="collection" aria-label="Website samples" aria-busy="true">
     <div class="controls">
-      <div class="filters" role="group" aria-label="Filter by category"></div>
       <label class="search"><span class="sr-only">Search designs</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Search names, styles, colors…" disabled></label>
+      <div class="facet"><p class="eyebrow" id="business-label">Business type</p><div class="filters" role="group" aria-labelledby="business-label" data-facet="group"></div></div>
+      <div class="facet"><p class="eyebrow" id="genre-label">Design genre</p><div class="filters" role="group" aria-labelledby="genre-label" data-facet="genre"></div></div>
     </div>
     <p class="eyebrow results" role="status">Loading designs…</p>
-    <ul class="grid" role="list"></ul>
+    <div class="sample-lists"></div>
     <noscript><p>Turn on JavaScript to browse interactive previews, or <a href="/studio/#work">view the sample links at Overture Studio</a>.</p></noscript>
   </section>
 </main>

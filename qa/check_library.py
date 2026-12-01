@@ -21,26 +21,39 @@ with sync_playwright() as playwright:
             page.goto(BASE, wait_until="networkidle")
             cards = page.locator(".sample")
             assert cards.count() == len(SAMPLES)
+            assert page.locator(".genre-title").all_text_contents() == sorted({s["genre"] for s in SAMPLES})
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth && innerWidth === " + str(w))
             for card in cards.all():
                 card.scroll_into_view_if_needed()
                 page.wait_for_function("img => img.complete && img.naturalWidth === 1440",
                                        arg=card.locator("img").element_handle())
             search = page.get_by_role("searchbox", name="Search designs")
-            page.get_by_role("button", name="Places").click()
+            business = page.get_by_role("group", name="Business type")
+            genres = page.get_by_role("group", name="Design genre")
+            assert business.get_by_role("button").count() == 15
+            assert genres.get_by_role("button").count() == 10
+            places = business.get_by_role("button", name="Travel & places")
+            places.click()
+            genres.get_by_role("button", name="Cinematic / immersive").click()
+            expect(places).to_have_attribute("aria-pressed", "true")
+            expected = [s["id"] for s in SAMPLES if s["group"] == "Travel & places" and s["genre"] == "Cinematic / immersive"]
+            assert cards.evaluate_all("links => links.map(link => link.dataset.sample)") == expected
             search.fill("rust")
             assert cards.count() == 1
             assert cards.first.get_by_role("heading").inner_text() == "Gatehouse Travel"
             search.fill("unlisted design")
             assert "No designs match" in page.get_by_role("status").text_content()
             search.fill("")
-            page.get_by_role("button", name="All designs").click()
+            genres.get_by_role("button", name="All genres").click()
+            expect(places).to_have_attribute("aria-pressed", "true")
+            business.get_by_role("button", name="All business types").click()
+            sequence = cards.evaluate_all("links => links.map(link => link.dataset.sample)")
             card = cards.first
             card.focus()
             page.keyboard.press("Enter")
             modal = page.get_by_role("dialog")
             assert modal.is_visible()
-            assert page.url.endswith("#sample-" + SAMPLES[0]["id"])
+            assert page.url.endswith("#sample-" + sequence[0])
             assert modal.get_by_role("button", name="Close").evaluate("el => el === document.activeElement")
             page.keyboard.press("Shift+Tab")
             assert modal.get_by_role("link", name="Open in new tab").evaluate("el => el === document.activeElement")
@@ -53,9 +66,9 @@ with sync_playwright() as playwright:
             expect(modal.locator("iframe")).to_have_css("width", "1440px")
             assert frame.locator("html").evaluate("() => innerWidth") == 1440
             modal.get_by_role("button", name="Next design").click()
-            assert page.url.endswith("#sample-" + SAMPLES[1]["id"])
+            assert page.url.endswith("#sample-" + sequence[1])
             modal.get_by_role("button", name="Previous design").click()
-            assert page.url.endswith("#sample-" + SAMPLES[0]["id"])
+            assert page.url.endswith("#sample-" + sequence[0])
             iframe_link = frame.locator(".demo-bar")
             iframe_link.focus()
             assert iframe_link.get_attribute("href") == "/studio/#work"

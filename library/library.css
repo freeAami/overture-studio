@@ -13,10 +13,12 @@ body{background:var(--paper);color:var(--ink);font:500 16px/1.5 "Hanken Grotesk"
 h1{margin:8px 0 12px;font:500 clamp(61px,9vw,138px)/.95 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.085em}
 h1 em{color:var(--green);font:400 .99em/.9 "Bodoni Moda",Georgia,serif;font-style:italic;letter-spacing:-.085em}
 .intro>p:last-child{max-width:43ch;color:var(--muted);font-size:clamp(16px,2vw,20px)}
-.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 0;border-block:1px solid var(--rule)}
+.controls{display:grid;gap:12px;padding:14px 0;border-block:1px solid var(--rule)}
 .collection[aria-busy=true]{min-height:100vh}
 .collection[aria-busy=true] .controls,.collection[aria-busy=true] .results{visibility:hidden}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
+.facet{display:grid;gap:6px;min-width:0}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:5px;margin:-5px;scrollbar-width:thin}
+.filters button{flex-shrink:0;white-space:nowrap}
 .filters button,.preview button,.open-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#fff;border:1px solid var(--rule);border-radius:99px;padding:7px 12px;min-height:38px;font-size:14px;text-decoration:none}
 .filters button[aria-pressed=true],.devices button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rule);border-radius:99px;padding:0 12px;color:var(--muted);width:min(100%,270px)}
@@ -29,7 +31,9 @@ h1 em{color:var(--green);font:400 .99em/.9 "Bodoni Moda",Georgia,serif;font-styl
 .sample:hover img,.sample:focus-visible img{transform:scale(1.035)}
 .card-meta{position:relative;display:grid;gap:3px;padding:13px 42px 14px 13px}
 .niche{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
-.card-meta h2{font-size:clamp(18px,2.15vw,26px);line-height:1.1;letter-spacing:-.035em}
+.card-meta :is(h2,h3){font-size:clamp(18px,2.15vw,26px);line-height:1.1;letter-spacing:-.035em}
+.genre-section+.genre-section{margin-top:clamp(36px,6vw,80px)}
+.genre-title{margin-bottom:16px;padding-top:10px;border-top:1px solid var(--rule);font-size:clamp(23px,4vw,38px);line-height:1.1;letter-spacing:-.04em}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:12px;color:var(--muted)}
 .tags span{padding:2px 7px;border-radius:99px;background:#eef0e9}
 .arrow{position:absolute;top:14px;right:13px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#eef0e9}

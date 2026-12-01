@@ -1,5 +1,5 @@
-const grid = document.querySelector('.grid');
-const filters = document.querySelector('.filters');
+const lists = document.querySelector('.sample-lists');
+const filters = document.querySelectorAll('.filters');
 const search = document.querySelector('input[type=search]');
 const results = document.querySelector('.results');
 const dialog = document.querySelector('.preview');
@@ -12,7 +12,15 @@ const title = dialog.querySelector('h2');
 const widths = [...dialog.querySelectorAll('[data-width]')];
 let samples = [];
 let visible = [];
-let group = '';
+const selected = {group: '', genre: ''};
+const facets = {
+  group: ['Animals & pets', 'Automotive', 'Beauty & personal care', 'Creative & portfolios',
+    'Culture & science', 'Fashion & retail', 'Fitness & wellness', 'Food & beverage',
+    'Gaming & entertainment', 'Home & outdoor services', 'Real estate', 'Software',
+    'Travel & places', 'Web3 & digital collectibles'],
+  genre: ['Brutalist / grunge', 'Cinematic / immersive', 'Collage / zine', 'Cyberpunk / techwear',
+    'Editorial / minimal', 'Luxury / gothic serif', 'Organic / sculptural', 'Pop / color-blocked', 'Y2K / chrome'],
+};
 let current = null;
 let returnFocus = null;
 let width = matchMedia('(max-width:660px)').matches ? 390 : 1440;
@@ -27,7 +35,7 @@ function element(tag, className, text) {
   return node;
 }
 
-function card(sample, index) {
+function card(sample, index, grouped) {
   const li = element('li');
   const link = element('a', 'sample');
   link.href = pathFor(sample);
@@ -43,10 +51,10 @@ function card(sample, index) {
   thumb.append(img);
   const meta = element('div', 'card-meta');
   const tags = element('p', 'tags');
-  tags.append(...sample.tags.map(tag => element('span', '', tag)));
+  tags.append(...[sample.genre, ...sample.tags].map(tag => element('span', '', tag)));
   const arrow = element('span', 'arrow', '↗');
   arrow.setAttribute('aria-hidden', 'true');
-  meta.append(element('p', 'niche', sample.niche), element('h2', '', sample.name), tags, arrow);
+  meta.append(element('p', 'niche', sample.niche), element(grouped ? 'h3' : 'h2', '', sample.name), tags, arrow);
   link.append(thumb, meta);
   li.append(link);
   return li;
@@ -54,9 +62,27 @@ function card(sample, index) {
 
 function render() {
   const terms = search.value.trim().toLowerCase().split(/\s+/);
-  visible = samples.filter(sample => (!group || sample.group === group) &&
-    terms.every(term => [sample.name, sample.niche, sample.group, ...sample.tags].join(' ').toLowerCase().includes(term)));
-  grid.replaceChildren(...visible.map(card));
+  const matches = samples.filter(sample =>
+    Object.entries(selected).every(([key, value]) => !value || sample[key] === value) &&
+    terms.every(term => [sample.name, sample.niche, sample.group, sample.genre, ...sample.tags].join(' ').toLowerCase().includes(term)));
+  const grouped = !selected.genre;
+  const sections = grouped
+    ? facets.genre.map(genre => [genre, matches.filter(sample => sample.genre === genre)]).filter(([, items]) => items.length)
+    : [['', matches]];
+  visible = sections.flatMap(([, items]) => items);
+  let index = 0;
+  lists.replaceChildren(...sections.map(([genre, items]) => {
+    const grid = element('ul', 'grid');
+    grid.setAttribute('role', 'list');
+    grid.append(...items.map(sample => card(sample, index++, grouped)));
+    if (!grouped) return grid;
+    const section = element('section', 'genre-section');
+    const heading = element('h2', 'genre-title', genre);
+    heading.id = 'genre-' + facets.genre.indexOf(genre);
+    section.setAttribute('aria-labelledby', heading.id);
+    section.append(heading, grid);
+    return section;
+  }));
   results.textContent = visible.length
     ? visible.length + (visible.length === 1 ? ' design' : ' designs')
     : 'No designs match. Try another search or category.';
@@ -126,7 +152,7 @@ function step(direction) {
   show(next);
 }
 
-grid.addEventListener('click', event => {
+lists.addEventListener('click', event => {
   const link = event.target.closest('[data-sample]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -135,13 +161,13 @@ grid.addEventListener('click', event => {
   history.pushState({libraryPreview: true}, '', hashFor(sample));
   show(sample);
 });
-filters.addEventListener('click', event => {
+filters.forEach(filter => filter.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  group = button.dataset.group;
-  filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', item === button));
+  selected[filter.dataset.facet] = button.dataset.value;
+  filter.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', item === button));
   render();
-});
+}));
 search.addEventListener('input', render);
 widths.forEach(button => button.addEventListener('click', () => {
   width = Number(button.dataset.width);
@@ -174,13 +200,15 @@ try {
   const response = await fetch('/library/samples.json');
   if (!response.ok) throw new Error('Could not load the library');
   samples = await response.json();
-  const groups = [...new Set(samples.map(sample => sample.group))].sort();
-  for (const value of ['', ...groups]) {
-    const button = element('button', '', value || 'All designs');
-    button.type = 'button';
-    button.dataset.group = value;
-    button.setAttribute('aria-pressed', !value);
-    filters.append(button);
+  for (const filter of filters) {
+    const facet = filter.dataset.facet;
+    for (const value of ['', ...facets[facet]]) {
+      const button = element('button', '', value || (facet === 'group' ? 'All business types' : 'All genres'));
+      button.type = 'button';
+      button.dataset.value = value;
+      button.setAttribute('aria-pressed', !value);
+      filter.append(button);
+    }
   }
   search.disabled = false;
   render();

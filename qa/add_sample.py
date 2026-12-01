@@ -1,4 +1,4 @@
-"""Capture storefront previews with Playwright and ImageMagick. Serve the repo on port 8765 first."""
+"""Capture browser-frame previews with Playwright and ImageMagick. Serve the repo on port 8765 first."""
 
 from base64 import b64encode
 import json

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Velvet.exe — Personal web journal. A fictional Overture Studio demo.">
+<title>Velvet.exe — Personal web journal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#0c0715;--panel:#1b1035;--ink:#f7dbff;--accent:#f8a0ea;--line:#992ad5;--display:"Anybody",sans-serif}body{background:repeating-linear-gradient(0deg,#0c0715 0 2px,#100a1c 2px 3px)}.nav{background:#160d24}.desktop{max-width:1050px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);gap:9px;padding:16px 0}.desk-window{background:#1a1030;border:1px solid #ad68f8;min-width:0}.desk-window > .label{background:#a37add;color:#190e30;padding:7px 9px}.side-inner{padding:9px;font:14px/1.55 monospace}.side-inner a{display:block;margin-top:6px}.desk-hero{position:relative;isolation:isolate;min-height:440px;display:grid;align-items:center;padding:18px;overflow:hidden}.desk-hero .portrait{position:absolute;right:0;top:0;width:65%;height:100%;object-fit:cover;z-index:-2}.desk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140a24 8%,#170a2aba,transparent);z-index:-1}.desk-hero h1{font-size:clamp(41px,6vw,87px);max-width:7ch;font-style:italic;text-shadow:3px 4px #8924b0}.desk-hero .phone{position:absolute;width:24%;height:auto;right:5%;bottom:4%;transform:rotate(-10deg);z-index:-1}.patches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-column:2}.patches h2{font-size:clamp(23px,4vw,46px)}.patches .visual{max-height:260px;object-fit:contain}@media(max-width:740px){.desktop{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop .primary,.patches{grid-column:1/-1}.desktop .primary{grid-row:1}.desk-hero{min-height:420px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Velvet.exe</a><nav aria-label="Main"><a href="#first">Log</a><a href="#second">Trinkets</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="desktop wrap">
+<aside class="desk-window"><p class="label">Directory ✧</p><div class="side-inner"><a href="#main">Home</a><a href="#first">Latest log</a><a href="#second">Trinkets</a><p>Last update: 12 Nov<br>Theme: Night violet</p></div></aside>
+<section class="desk-window primary" aria-label="Welcome"><p class="label">Homepage · Night violet</p><div class="desk-hero"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/portrait-small.webp"><img class="portrait" src="img/portrait.webp" alt="" width="1024" height="1536" decoding="async"></picture><picture style="display:contents"><source media="(max-width:650px)" srcset="img/flip-phone-small.webp"><img class="phone" src="img/flip-phone.webp" alt="" width="1024" height="1024" decoding="async"></picture><div><p class="label">Personal homepage / online</p><h1>Welcome to my world</h1><p>Music, old phones and late nights.</p><a class="cta" href="#first">Read the latest log <span aria-hidden="true">↗</span></a></div></div></section>
+<aside class="desk-window"><p class="label">Status ★</p><div class="side-inner"><p>Listening to:</p><p>Glass Echoes — Side B</p><p>Offline every Sunday.</p></div></aside>
+<div class="patches"><section class="desk-window" id="first"><p class="label">Recent entries</p><div class="side-inner"><h2>Night log</h2><p>12 Nov / Rebuilt the stereo and rescued three mix CDs.</p><p>04 Nov / Found a working flip phone in a flea-market crate.</p></div></section><section class="desk-window" id="second"><p class="label">Sticker stash</p><picture style="display:contents"><source media="(max-width:650px)" srcset="img/stickers-small.webp"><img class="visual" src="img/stickers.webp" alt="Sparkling purple star, cat, moon and cobweb stickers" width="1024" height="1024" loading="lazy" decoding="async"></picture><div class="side-inner"><p>Use a little glitter on your next layout.</p></div></section></div></div>
+</main>
+<footer class="foot"><div class="wrap"><strong>Velvet.exe</strong><p>Fictional personal web journal · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>
