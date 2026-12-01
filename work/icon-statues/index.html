@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Aster Casts — Sculpture gallery, a fictional design sample by Overture Studio.">
+<title>Aster Casts — Sculpture gallery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#142332;--panel:#1e3042;--ink:#f8f7ed;--accent:#dfebf5;--display:"Libre Caslon Display",Georgia,serif;}
+.hero{}.hero h1{font-size:clamp(50px,10vw,140px);overflow-wrap:anywhere}
+.hero .wrap{}
+.hero .intro{margin-inline:0}
+.hero .hero-media{object-position:center center}.stage{background:var(--panel)}
+.hero{align-items:stretch}.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding-block:28px}.hero h1{font-weight:400;font-style:italic}.hero .statue{max-height:700px;height:100%;object-fit:cover}.stage .tiles{grid-template-columns:1fr;max-width:700px}.stage .crop{object-position:center 35%}@media(max-width:650px){.hero .wrap{gap:8px;grid-template-columns:1fr}.hero .statue{max-height:460px}.hero h1{font-size:60px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Aster Casts</a><nav aria-label="Main"><a href="#first">Exhibition</a><a href="#second">Gallery</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap"><div><p class="label">Sculpture gallery / Volume 01</p><h1>The folds of stone</h1><p class="intro">A gallery study in veils, gravity and the weight of a gesture.</p><a class="cta" href="#first">Exhibition <span aria-hidden="true">↗</span></a></div><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="statue visual" src="img/hero.webp" alt="Veiled classical marble figure" width="1024" height="1536" fetchpriority="high" decoding="async"></picture></div></section>
+<section class="block stage" id="first"><div class="wrap"><header class="head"><p class="label">The veiled series / I</p><h2 data-split="lines">Carved silence</h2><p class="copy">One figure and a series of close studies. The folds change as you move from the window toward the back wall.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/detail-small.webp"><img class="visual crop" src="img/detail.webp" alt="Carved fingers and folds of a marble veil" width="1024" height="1536" loading="lazy" decoding="async"></picture><div class="caption"><h3>The held veil</h3><p>Marble study · lent by the fictional Aster collection.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><div><p class="label">Gallery notes / II</p><h2 data-split="lines">Stand close</h2><p class="copy">Open Friday to Sunday, noon–5 pm. Sample entry $8; free on the first Sunday of each month.</p></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Aster Casts</strong><p>Fictional sculpture gallery · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

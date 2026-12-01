@@ -19,6 +19,8 @@ def check(browser, slug, width, height, motion):
     assert "fictional" in page.locator("footer").inner_text().lower()
     page.keyboard.press("Tab")
     assert page.locator(".skip").evaluate("el => el === document.activeElement")
+    page.keyboard.press("Enter")
+    assert page.locator("#main").evaluate("el => el === document.activeElement")
     for link in page.locator("nav a").all():
         link.click()
         assert page.locator(link.get_attribute("href")).count() == 1

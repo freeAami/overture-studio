@@ -26,5 +26,13 @@
   {"id":"mythforge","name":"Thorn Reliquary","niche":"3D design and objects","group":"Creative & portfolios","genre":"Luxury / gothic serif","tags":["Silver & ink"]},
   {"id":"razc-models","name":"Vesper Form","niche":"Modeling agency","group":"Creative & portfolios","genre":"Y2K / chrome","tags":["Violet & charcoal"]},
   {"id":"veil-exe","name":"Velvet.exe","niche":"Personal web journal","group":"Creative & portfolios","genre":"Y2K / chrome","tags":["Violet & glitter"]},
-  {"id":"manga-noir","name":"Inkshift Live","niche":"Streamer and community","group":"Gaming & entertainment","genre":"Brutalist / grunge","tags":["Black & white manga"]}
+  {"id":"manga-noir","name":"Inkshift Live","niche":"Streamer and community","group":"Gaming & entertainment","genre":"Brutalist / grunge","tags":["Black & white manga"]},
+  {"id":"afterframe-film","name":"Afterframe Pictures","niche":"Film production","group":"Creative & portfolios","genre":"Cinematic / immersive","tags":["Amber & petrol"]},
+  {"id":"garden-pest-control","name":"Fern & Field","niche":"Outdoor pest management","group":"Home & outdoor services","genre":"Organic / sculptural","tags":["Moss & cream"]},
+  {"id":"sichuan-trip","name":"Jadewater Routes","niche":"Sichuan tourism","group":"Travel & places","genre":"Cinematic / immersive","tags":["Slate & jade"]},
+  {"id":"another-world","name":"Other Tide","niche":"Marine exhibition","group":"Culture & science","genre":"Organic / sculptural","tags":["Plum & opal"]},
+  {"id":"soul-food","name":"Sunday Spoon","niche":"Soul food restaurant","group":"Food & beverage","genre":"Pop / color-blocked","tags":["Rose & leaf green"]},
+  {"id":"icon-statues","name":"Aster Casts","niche":"Sculpture gallery","group":"Creative & portfolios","genre":"Luxury / gothic serif","tags":["Slate & silver"]},
+  {"id":"void-sale","name":"Cutline Supply","niche":"Streetwear shop","group":"Fashion & retail","genre":"Brutalist / grunge","tags":["Acid lime & xerox black"]},
+  {"id":"friskey-sport","name":"Slipstream Sport","niche":"Performance sportswear","group":"Fashion & retail","genre":"Cinematic / immersive","tags":["Ice blue & slate"]}
 ]
