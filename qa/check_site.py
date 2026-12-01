@@ -11,6 +11,7 @@ PAGES = {
     **{name: (f"/work/{name}/", ".hero a") for name in (
         "ironside", "lume", "keystone", "clearline", "forge", "harlow",
         "outfitter", "travel", "planetarium", "arcade", "bags", "streetwear", "hotel", "florist",
+        "artschool", "rentals", "tattoo", "cocktail",
     )},
     "thank-you": ("/thank-you.html", "main a"),
     "404": ("/404.html", "main a"),
@@ -37,6 +38,7 @@ with sync_playwright() as playwright:
                 rect = cta.bounding_box()
                 assert rect and 0 <= rect["y"] <= h - rect["height"], (slug, w, motion, rect)
                 assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                assert page.evaluate("innerWidth") == w, (slug, w, motion, "viewport grew to fit overflowing content")
                 cta.focus()
                 assert cta.evaluate("el => getComputedStyle(el).outlineStyle === 'solid'")
                 if slug == "storefront":
@@ -135,6 +137,18 @@ with sync_playwright() as playwright:
                     assert sling.get_attribute("aria-pressed") == "true"
                     assert page.locator(".showcase h2").text_content() == "Sling"
                     assert page.locator(".product").get_attribute("alt") == "Olive crossbody sling bag"
+                elif slug == "artschool":
+                    page.get_by_role("tab", name="Basics").focus()
+                    page.keyboard.press("ArrowRight")
+                    assert page.get_by_role("tabpanel", name="Sketching").is_visible()
+                    page.keyboard.press("End")
+                    assert page.get_by_role("tabpanel", name="Stencils").is_visible()
+                elif slug in ("tattoo", "cocktail"):
+                    label = "What should I bring?" if slug == "tattoo" else "Smoky Guava · $15"
+                    summary = page.locator("summary").filter(has_text=label)
+                    summary.focus()
+                    page.keyboard.press("Space")
+                    assert summary.locator("..").evaluate("details => details.open")
                 if motion == "reduce":
                     assert page.get_by_role("heading", level=1).is_visible()
                     assert not page.locator(".pin-spacer").count()

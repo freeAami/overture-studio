@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Fictional neighborhood cocktail bar and margarita room in San Diego.">
+<title>House of Lime — Demo by Overture</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+
+:root{--paper:#f7efd2;--ink:#1c2925;--orange:#a64111;--dark:#0b2720;--pill:#f9e8a5;--pill-ink:#192420;--display:"Barlow Condensed",Impact,sans-serif}body{background:var(--dark);color:var(--ink);font:16px/1.5 "Work Sans",sans-serif}a{text-underline-offset:4px}.page{width:min(1260px,calc(100% - 5vw));background:var(--paper);margin:14px auto 0}.pad{padding-inline:clamp(17px,6vw,90px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:13px;border-bottom:1px solid #53432c52}.brand{font:800 25px/1 var(--display);text-transform:uppercase}.nav{display:flex;gap:clamp(12px,3vw,35px);align-items:center;font-size:14px;font-weight:700}
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(550px,53vw,760px);overflow:clip;color:#fff7d9;background:#782e0e}.hero picture{display:contents}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%;z-index:-3}.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#161b11e6,transparent 67%),linear-gradient(90deg,#1b1f10ad,transparent 72%)}.hero h1,h2{font:800 clamp(88px,15vw,218px)/.74 var(--display);letter-spacing:-.05em;text-transform:uppercase}.hero h1{color:#fff0a5;text-shadow:2px 3px #743b14,5px 6px #713416;margin:14px 0 17px}.hero .overline{font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero .copy{padding-block:45px}.hero .copy p:not(.overline){max-width:26ch;font-weight:650}.primary{display:inline-block;margin-top:15px;padding:9px 16px;border-radius:99px;background:#ffdf78;color:#2e271d;font-weight:850;text-decoration:none}.primary:focus-visible{outline-color:white}
+h2{font-size:clamp(51px,8.8vw,130px);margin-bottom:13px}.story,.recipe,.passport{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,6vw,90px);padding-block:clamp(35px,6vw,83px);border-bottom:1px solid #4d4c3252}.story p,.passport p{max-width:40ch}.story img{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:14px}.recipe{position:relative;background:#f8edcb;overflow:clip}.recipe h2{color:var(--orange)}.recipe .drink{width:100%;height:auto;max-height:445px;object-fit:contain;mix-blend-mode:multiply}.recipe details{border-top:1px solid #634e25;margin-top:10px;padding:8px 0}.recipe summary{cursor:pointer;font-weight:850}.recipe details p{margin-top:5px}.passport h2{color:#9d351c}.passport img{width:100%;height:auto;transform:rotate(-4deg);mix-blend-mode:multiply}.passport p+p{margin-top:9px}.visit{position:relative;isolation:isolate;overflow:clip;padding-block:48px 78px}.visit img{position:absolute;right:-7%;top:-9%;width:65%;height:114%;z-index:-1;object-fit:contain;object-position:right center;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 60%)}.visit p{max-width:27ch}.visit p+p{margin-top:8px}.visit h2{max-width:9ch}footer{width:min(1260px,calc(100% - 5vw));margin:auto;padding:20px 0 72px;color:#ecf4ed;font-size:14px}.demo-bar{position:fixed;z-index:6;bottom:12px;right:12px;border-radius:99px;padding:8px 13px;background:var(--pill);color:var(--pill-ink);font-size:12px;font-weight:750;text-decoration:none}
+@media(max-width:620px){.hero{align-items:end;min-height:560px}.hero img{object-position:54% top}.hero h1{font-size:clamp(57px,17vw,100px)}.nav{gap:10px;font-size:12px}.brand{font-size:21px}.story,.recipe,.passport{grid-template-columns:1fr}.story img{max-height:240px}.recipe .drink{max-height:240px}.passport img{max-width:280px;margin:auto}.visit img{width:75%;opacity:.5}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page"><header class="pad"><span class="brand">House of Lime</span><nav class="nav" aria-label="Main"><a href="#menu">Menu</a><a href="#passport">Passport</a><a href="#visit">Visit</a></nav></header>
+<main id="main"><section class="hero pad" aria-labelledby="title"><picture><source media="(max-width:620px)" srcset="img/hero-mobile.webp"><img src="img/hero.webp" alt="" width="1280" height="853" fetchpriority="high"></picture><div class="copy"><p class="overline">An evening in North Park</p><h1 id="title">Margarita<br>room.</h1><p>Fresh lime, a cold glass, and a seat at the bar.</p><a href="#menu" class="primary">See the drink menu</a></div></section>
+<section class="story pad"><div><h2 data-split="lines">Our story</h2><p>We’re a neighborhood cocktail bar in San Diego. We press citrus every afternoon, stock small-batch agave spirits, and make our lime cordial in-house.</p></div><img src="img/bar.webp" alt="Bartender pouring a drink at a warm-lit bar" width="960" height="1440" loading="lazy" data-clip="left"></section>
+<section class="recipe pad" id="menu"><div><h2 data-split="lines">Recipes.</h2><details open><summary>House Margarita · $13</summary><p>Blanco tequila, orange liqueur, fresh lime, and flaky salt.</p></details><details><summary>Smoky Guava · $15</summary><p>Espadín mezcal, pink guava, lime, and a pinch of chile.</p></details><details><summary>Garden Lime · $9</summary><p>Alcohol-free: lime cordial, cucumber, mint, and soda.</p></details></div><img class="drink" src="img/margarita.webp" alt="Margarita with a salt rim and lime wheel" width="960" height="1440" loading="lazy"></section>
+<section class="passport pad" id="passport"><div><h2 data-split="lines">Margarita passport</h2><p>Pick up a free passport at the bar. We stamp it each time you try a house recipe.</p><p>Three stamps earn chips and salsa on your next visit. Alcohol-free drinks count.</p></div><img src="img/passport.webp" alt="Illustrated tasting passport with colorful stamp circles" width="960" height="640" loading="lazy" data-clip="up"></section>
+<section class="visit pad" id="visit"><img src="img/leaves.webp" alt="" width="960" height="960" loading="lazy"><h2>Find the bar.</h2><p><strong>North Park · San Diego, CA</strong></p><p>Tue–Thu, 5–10pm · Fri–Sat, 4pm–midnight · Sun, 3–9pm. Walk-ins only.</p></section>
+</main></div><footer>House of Lime is a fictional business. This website is a demo by Overture.</footer>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+
+</body>
+</html>

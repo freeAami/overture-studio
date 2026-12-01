@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Fictional graffiti art school and supervised practice yard in Oakland.">
+<title>Spray Yard Art School — Demo by Overture</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+
+:root{--ink:#101022;--hi:#74ff24;--paper:#f6f5ef;--pill:#abffe9;--pill-ink:#101022;--type:"Barlow Condensed",Impact,sans-serif}body{background:var(--ink);color:var(--paper);font:16px/1.53 "IBM Plex Sans",sans-serif}a{text-underline-offset:4px}.wrap{width:min(1140px,calc(100% - 8vw));margin:auto}.nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #adfcca49}.nav strong{font:800 italic 28px/1 var(--type);transform:rotate(-6deg)}.nav nav{display:flex;gap:clamp(10px,3vw,32px);font-size:14px}.hero{display:grid;place-items:center;text-align:center;position:relative;isolation:isolate;min-height:clamp(610px,55vw,765px);overflow:clip}.hero picture{display:contents}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;object-position:center 46%;filter:saturate(1.25) brightness(.72)}.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse,#15132563,transparent 65%),linear-gradient(0deg,var(--ink) 1%,transparent 40%,#100e1eab 95%)}.hero .wrap{padding:80px 0 70px}.hero h1,.intro h2,.gallery h2{font:800 italic clamp(92px,17vw,232px)/.72 var(--type);text-transform:uppercase;letter-spacing:-.075em;transform:rotate(-4deg);text-shadow:3px 4px #0d0b18}.hero h1 span,.intro span{color:var(--hi)}.hero .tape{background:var(--hi);padding:7px 17px;display:inline-block;color:#13250f;font-weight:850;transform:rotate(3deg);margin:26px 0 10px}.primary{background:#9cffe5;color:#14201d;font-weight:800;text-decoration:none;display:inline-block;padding:9px 16px;border-radius:100px}.primary:focus-visible{outline-color:white}
+.intro{padding:53px 0;text-align:center}.intro h2,.gallery h2{font-size:clamp(39px,7.3vw,104px);line-height:.9;transform:none;font-style:normal}.intro p{max-width:49ch;margin:16px auto 0;color:#e5e0ee}.classes{display:grid;grid-template-columns:minmax(135px,1fr) 3fr;gap:18px;border-block:1px solid #d6cfee5c;padding:30px 0}.classes [role=tablist]{display:grid;gap:4px;align-content:start}.classes [role=tab]{text-align:left;padding:8px;border:0;border-bottom:1px solid #70677d;background:none;color:#f4effa;font-weight:750}.classes [aria-selected=true]{background:var(--hi);color:#13250f}.classes [role=tabpanel]:not([hidden]){display:grid;grid-template-columns:minmax(0,.73fr) 1fr;gap:17px;align-items:center}.classes img{width:100%;height:auto;max-height:310px;object-fit:cover}.classes h3{font:800 clamp(36px,5vw,74px)/.9 var(--type);text-transform:uppercase}.classes p{margin-top:10px}.sign{color:var(--hi);font-weight:700}
+.gallery{padding:55px 0 20px;text-align:center;overflow:clip}.gallery h2{margin-bottom:24px}.gallery-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:22px 0;background:#74ff24;transform:perspective(900px) rotateX(10deg)}.gallery-strip img{width:100%;height:auto}.wall{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.wall img{width:100%;height:auto}.wall h2{font:800 clamp(35px,5vw,66px)/.9 var(--type);text-transform:uppercase;margin-bottom:9px}footer{padding:27px 0 75px;color:#dad2e7;font-size:14px}.demo-bar{position:fixed;z-index:6;bottom:12px;right:12px;border-radius:99px;padding:8px 13px;background:var(--pill);color:var(--pill-ink);font-size:12px;font-weight:750;text-decoration:none}
+@media(max-width:620px){.nav strong{font-size:22px}.nav nav{font-size:13px}.hero{min-height:590px}.hero h1{font-size:clamp(78px,22vw,155px)}.classes{grid-template-columns:1fr;gap:14px}.classes [role=tablist]{grid-template-columns:1fr 1fr}.classes [role=tabpanel]:not([hidden]){gap:10px}.gallery-strip{grid-template-columns:repeat(3,minmax(0,1fr));transform:none}.wall{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav wrap"><strong>SPRAY YARD</strong><nav aria-label="Main"><a href="#classes">Classes</a><a href="#gallery">Gallery</a><a href="#visit">Find us</a></nav></header>
+<main id="main"><section class="hero" aria-labelledby="title"><picture><source media="(max-width:620px)" srcset="img/hero-mobile.webp"><img src="img/hero.webp" alt="" width="1024" height="1024" fetchpriority="high"></picture><div class="wrap"><h1 id="title">Art<br>Sch<span>oo</span>l</h1><p class="tape">Street art classes in Oakland</p><br><a class="primary" href="#classes">Find your class</a></div></section>
+<section class="intro wrap"><h2 data-split="lines">Learn to paint <span>big.</span></h2><p>Practice on our legal wall. Learn lettering, stencils, and murals from working artists. We supply masks, paint, and practice boards.</p></section>
+<section class="classes wrap" id="classes" aria-label="Class schedule">
+  <h2 class="sr-only">Class schedule</h2>
+  <div role="tablist" aria-label="Class type"><button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">Basics</button><button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">Sketching</button><button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Murals</button><button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Stencils</button></div>
+  <div><article role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0"><img src="img/work-01.webp" alt="" width="560" height="840" loading="lazy"><div><h3>Basics</h3><p>Start with can control, clean outlines, and a two-color fill. Take home a 12 × 16 in panel.</p><p class="sign">Tuesday · 6–8pm · $48</p></div></article>
+  <article role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden><img src="img/work-02.webp" alt="" width="560" height="840" loading="lazy"><div><h3>Sketching</h3><p>Build a sketchbook alphabet and translate one word into a full piece.</p><p class="sign">Wednesday · 6–8pm · $45</p></div></article>
+  <article role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden><img src="img/work-03.webp" alt="" width="560" height="840" loading="lazy"><div><h3>Murals</h3><p>Scale a paper sketch onto a shared wall using a grid and removable chalk lines.</p><p class="sign">Saturday · 11am–2pm · $75</p></div></article>
+  <article role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden><img src="img/work-04.webp" alt="" width="560" height="840" loading="lazy"><div><h3>Stencils</h3><p>Cut a three-layer stencil and test registration on a practice panel.</p><p class="sign">Sunday · 2–4pm · $52</p></div></article></div>
+</section>
+<section class="gallery" id="gallery"><h2 data-split="lines">Gallery of works</h2><div class="gallery-strip" data-clip="up"><img src="img/work-01.webp" alt="Orange fox in a purple jacket" width="560" height="840" loading="lazy"><img src="img/work-02.webp" alt="Green frog against a pink wall" width="560" height="840" loading="lazy"><img src="img/work-03.webp" alt="Portrait on an orange and purple wall" width="560" height="840" loading="lazy"><img src="img/work-04.webp" alt="One-eyed green monster" width="560" height="840" loading="lazy"><img src="img/work-05.webp" alt="Grinning skull under a gold crown" width="560" height="840" loading="lazy"><img src="img/work-06.webp" alt="Blue robot with an orange backpack" width="560" height="840" loading="lazy"></div></section>
+<section class="wall wrap" id="visit"><img src="img/wall.webp" alt="Open-air practice wall covered in green and pink graffiti" width="960" height="640" loading="lazy"><div><h2>Bring a sketch.</h2><p>West Oakland · Tue–Fri, 4–9pm · Sat–Sun, 10am–6pm. Open wall sessions are $18 with your own paint.</p></div></section>
+</main><footer class="wrap">Spray Yard Art School is a fictional business. This website is a demo by Overture.</footer>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function choose(tab, focus = false) {
+  tabs.forEach(item => {
+    const selected = tab === item;
+    item.setAttribute('aria-selected', selected);
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  });
+  if (focus) tab.focus();
+  window.ScrollTrigger?.refresh();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => choose(tab));
+  tab.addEventListener('keydown', event => {
+    const positions = {ArrowLeft:(i+tabs.length-1)%tabs.length, ArrowRight:(i+1)%tabs.length, Home:0, End:tabs.length-1};
+    if (!Object.hasOwn(positions,event.key)) return;
+    event.preventDefault();
+    choose(tabs[positions[event.key]], true);
+  });
+});
+</script>
+</body>
+</html>
