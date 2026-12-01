@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Blush Static — Beauty studio, a fictional demo by Overture Studio.">
+<title>Blush Static — Beauty studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#171316;--ink:#fce3eb;--panel:#21191f;--accent:#ffc5dc;--on-accent:#261320;--display:"Barlow Condensed",sans-serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{min-height:clamp(500px,46vw,710px);align-items:end}.hero .wrap{padding-bottom:38px}.hero h1{line-height:.79;text-transform:uppercase}.hero .hero-media{object-position:center 47%}.stage .tiles{gap:8px}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero h1{color:#ffc5dc;font-weight:800}.hero .intro{background:#181015db;padding:8px}.stage article{border:1px solid #c07f9a;background:#241720;padding:12px}.stage h2,.closing h2{text-transform:uppercase;color:#ffc5dc}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Blush Static</a><nav aria-label="Main"><a href="#first">Services</a><a href="#second">Studio hours</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero level shade"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Beauty studio / By appointment</p><h1>BLUSH STATIC</h1><p class="intro">Soft-gloss finishes and short appointments that fit into the day.</p><a class="cta" href="#first">Services <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Services / 01</p><h2 data-split="lines">Our services</h2><p class="copy">Simple choices, clear prices, and enough time for a consultation.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/lips-small.webp"><img class="visual crop" src="img/lips.webp" alt="Close-up of rose gloss on lips" width="1024" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Soft-gloss application</h3><p>$45 · 35 minutes.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/portrait-small.webp"><img class="visual crop" src="img/portrait.webp" alt="Grainy beauty portrait" width="1024" height="1536" loading="lazy" decoding="async"></picture><div class="caption"><h3>Makeup in the studio</h3><p>$80 · 60 minutes.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Studio hours / 02</p><h2 data-split="lines">Book your time</h2><p class="copy">Tuesday–Saturday, 10 am–6 pm. Allow ten minutes before your sample appointment.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Blush Static</strong><p>Fictional beauty studio · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

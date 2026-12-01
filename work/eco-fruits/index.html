@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Fizz Orchard — Fruit soda shop, a fictional demo by Overture Studio.">
+<title>Fizz Orchard — Fruit soda shop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#fff9ef;--ink:#222c16;--panel:#fff;--accent:#f6ca60;--on-accent:#241b0d;--display:"Anybody",sans-serif;}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{margin:16px auto;border:1px solid var(--line);border-radius:18px;text-align:center;width:min(91vw,1300px);min-height:clamp(500px,47vw,700px)}.hero .wrap{width:90%}.hero .lead{background:var(--glass,#101019db);border:1px solid var(--line);padding:24px;border-radius:14px;backdrop-filter:blur(8px);max-width:680px;margin-inline:auto}.hero .intro{margin-inline:auto}.hero h1{font-size:clamp(52px,8vw,110px);line-height:.88}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero{--glass:#28590ef4;color:white;border:0}.hero h1{color:#eeffad}.hero .lead{max-width:480px;margin-inline:0 auto}.hero .cta{border-radius:100px}.stage .caption{border-bottom:2px solid #c8dc91}.stage .crop{border-radius:26px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Fizz Orchard</a><nav aria-label="Main"><a href="#first">See all flavors</a><a href="#second">Find us</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero window"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Fruit soda / 330 ml</p><h1>Zest & citrus</h1><p class="intro">A fizzy little can made for the lunch break.</p><a class="cta" href="#first">See all flavors <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">See all flavors / 01</p><h2 data-split="lines">The flavor line</h2><p class="copy">Three fruit sodas, served cold. $3.50 a can or $18 for a mixed six.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/flavors-small.webp"><img class="visual crop" src="img/flavors.webp" alt="Three fruit soda cans in lime, raspberry and orange" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Lime / Raspberry / Orange</h3><p>Bright lime, tart raspberry and not-too-sweet orange.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/berry-small.webp"><img class="visual crop" src="img/berry.webp" alt="Cold berry soda with raspberries" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Raspberry rush</h3><p>A tart finish with a little squeeze of lemon.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Find us / 02</p><h2 data-split="lines">Pick up a six-pack</h2><p class="copy">Sample pickup Friday–Saturday, 11 am–6 pm, at the orchard counter.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Fizz Orchard</strong><p>Fictional fruit soda shop · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

@@ -42,5 +42,13 @@
   {"id":"kier-gt","name":"Kier Motorworks","niche":"Concept car studio","group":"Automotive","genre":"Cinematic / immersive","tags":["Black & rose"]},
   {"id":"yoga-studio","name":"Halflight Yoga","niche":"Yoga studio","group":"Fitness & wellness","genre":"Luxury / gothic serif","tags":["Lavender & smoke"]},
   {"id":"gills-bistro","name":"Redfin Room","niche":"Japanese bistro","group":"Food & beverage","genre":"Collage / zine","tags":["Red ink & newsprint"]},
-  {"id":"outloud","name":"Loudcut","niche":"Youth streetwear","group":"Fashion & retail","genre":"Pop / color-blocked","tags":["Fuchsia & varsity blue"]}
+  {"id":"outloud","name":"Loudcut","niche":"Youth streetwear","group":"Fashion & retail","genre":"Pop / color-blocked","tags":["Fuchsia & varsity blue"]},
+  {"id":"lareth-contact","name":"Carbon Relay","niche":"Creative direction studio","group":"Creative & portfolios","genre":"Collage / zine","tags":["Xerox black & newsprint"]},
+  {"id":"madison-glow","name":"Blush Static","niche":"Beauty studio","group":"Beauty & personal care","genre":"Brutalist / grunge","tags":["Powder pink & carbon"]},
+  {"id":"eco-fruits","name":"Fizz Orchard","niche":"Fruit soda shop","group":"Food & beverage","genre":"Pop / color-blocked","tags":["Citrus & raspberry"]},
+  {"id":"blume-garden","name":"Clover Parcel","niche":"Gardening seed shop","group":"Home & outdoor services","genre":"Organic / sculptural","tags":["Grass & warm ivory"]},
+  {"id":"lactos-font","name":"Chew Type","niche":"Independent type foundry","group":"Creative & portfolios","genre":"Pop / color-blocked","tags":["Bubblegum & leaf green"]},
+  {"id":"punk-cyber-font","name":"Pixel Candy","niche":"Retro type foundry","group":"Creative & portfolios","genre":"Y2K / chrome","tags":["Lilac & candy pink"]},
+  {"id":"amorella-salon","name":"Cocoa & Rose","niche":"Hair salon","group":"Beauty & personal care","genre":"Luxury / gothic serif","tags":["Cocoa & blush"]},
+  {"id":"y2k-gradients","name":"Soft Signal","niche":"Digital gradient-pack shop","group":"Creative & portfolios","genre":"Y2K / chrome","tags":["Rose, acid lime & cyan"]}
 ]
