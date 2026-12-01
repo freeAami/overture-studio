@@ -49,7 +49,9 @@ with sync_playwright() as playwright:
                     else:
                         assert not page.locator(".pin-spacer #work").count()
                     cards = page.locator(".work-card")
-                    assert cards.count() == 6
+                    assert cards.evaluate_all("cards => cards.map(card => card.getAttribute('href'))") == [
+                        path for path, _ in PAGES.values() if path.startswith("/work/")
+                    ]
                     for card in cards.all():
                         card.focus()
                         page.wait_for_function("(element) => {const r=element.getBoundingClientRect();return r.left>=-2 && r.right<=innerWidth+2 && r.top>=-2 && r.bottom<=innerHeight+2;}", arg=card.element_handle(), timeout=5000)

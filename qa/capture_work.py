@@ -9,7 +9,11 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEMOS = ("ironside", "lume", "keystone", "clearline", "forge", "harlow")
+DEMOS = (
+    "ironside", "lume", "keystone", "clearline", "forge", "harlow",
+    "outfitter", "travel", "planetarium", "arcade", "bags", "streetwear", "hotel", "florist",
+    "artschool", "rentals", "tattoo", "cocktail",
+)
 SIZE = {"width": 1440, "height": 900}
 
 with sync_playwright() as playwright:
