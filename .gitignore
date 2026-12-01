@@ -1,3 +1,5 @@
 node_modules
 .netlify
 qa/shots
+/film/art/
+/film/output/
