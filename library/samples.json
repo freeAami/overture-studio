@@ -66,5 +66,9 @@
   {"id":"botany","name":"Timbermoss","niche":"Living botanical installations","group":"Home & outdoor services","genre":"Organic / sculptural","tags":["Moss & driftwood"]},
   {"id":"good-mood-shop","name":"Sidewalk Pop","niche":"Streetwear shop","group":"Fashion & retail","genre":"Pop / color-blocked","tags":["Orange & ultramarine"]},
   {"id":"north-pole-expedition","name":"White Meridian","niche":"Polar expedition journal","group":"Travel & places","genre":"Cinematic / immersive","tags":["Twilight blue & snow"]},
-  {"id":"tennis-academy","name":"Baseline Works","niche":"Tennis academy","group":"Fitness & wellness","genre":"Editorial / minimal","tags":["Court blue & chalk"]}
+  {"id":"tennis-academy","name":"Baseline Works","niche":"Tennis academy","group":"Fitness & wellness","genre":"Editorial / minimal","tags":["Court blue & chalk"]},
+  {"id":"japan-real-estate","name":"Harbor Line Homes","niche":"Japanese property brokerage","group":"Real estate","genre":"Brutalist / grunge","tags":["Cobalt ink & paper"]},
+  {"id":"nexus-techwear","name":"Gridphase","niche":"Technical outerwear","group":"Fashion & retail","genre":"Cyberpunk / techwear","tags":["Volt lime & black"]},
+  {"id":"urban-unit","name":"Underblock","niche":"Streetwear and footwear","group":"Fashion & retail","genre":"Brutalist / grunge","tags":["Concrete gray & lime"]},
+  {"id":"red-design-portfolio","name":"Cel Rowan","niche":"Independent design portfolio","group":"Creative & portfolios","genre":"Collage / zine","tags":["Burgundy & pale cream"]}
 ]
