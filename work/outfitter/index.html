@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A fictional cold-weather outfitter in Bozeman, Montana.">
+<title>Rime Supply — Demo by Overture</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+:root{--ice:#f0f6fb;--steel:#455d70;--dark:#122433;--line:#daf0ff50;--display:"Barlow Condensed",Impact,sans-serif}
+body{background:var(--steel);color:var(--ice);font:16px/1.45 "IBM Plex Sans",sans-serif}
+.wrap{width:min(1320px,calc(100% - 9vw));margin-inline:auto}
+a{text-underline-offset:4px}.nav{position:absolute;inset:0 0 auto;z-index:3}.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);gap:12px}
+.mark{text-decoration:none;font:800 italic 36px/.95 var(--display);letter-spacing:-.07em}.mark span{color:#b5d5eb}.nav-links{display:flex;gap:clamp(12px,4vw,60px);align-items:center}.nav-links a{font-size:14px}
+.hero,.field{position:relative;isolation:isolate;display:grid;align-items:center;overflow:clip}.hero{min-height:clamp(600px,56vw,795px);background:#122638}
+.hero-image,.field img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}.hero-image{object-position:center 30%}
+.hero::after,.field::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0c1b2c 0%,#0d1e2d78 40%,transparent 68%),linear-gradient(0deg,#132536e0,transparent 40%)}
+.hero .wrap{padding:100px 0 48px;position:relative}.coords,.category{font:600 12px/1.4 "IBM Plex Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase}.coords{color:#c2def0}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.9;text-transform:uppercase}h1{font-size:clamp(67px,10.5vw,155px);letter-spacing:-.04em;margin:16px 0 22px}h1 sup{font-size:.24em;vertical-align:top;line-height:2}.hero p:not(.coords){max-width:25ch}
+.cta{display:inline-flex;align-items:center;gap:13px;margin-top:20px;padding:12px 16px;border:1px solid var(--ice);background:#112434d9;text-decoration:none;font-weight:700}.cta:hover{background:var(--ice);color:var(--dark)}
+.spec{position:absolute;right:0;bottom:12px;padding:9px 12px;background:#132536e8;border-left:2px solid #a9c7dc}.spec p{font-size:13px}
+.catalog{padding:clamp(44px,6vw,88px) 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:25px}.section-head h2,.field h2{font-size:clamp(48px,7vw,98px);letter-spacing:-.025em}.section-head p{max-width:30ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.filters button{border:1px solid #c5dce8;background:transparent;padding:7px 12px;font-weight:650}.filters button[aria-pressed=true]{background:var(--ice);color:var(--dark)}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 12px}.products article{min-width:0}.products [hidden]{display:none}.products img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;background:#adc7db;clip-path:polygon(8% 0,100% 0,100% 93%,91% 100%,0 100%,0 7%)}.products h3{font-size:clamp(20px,2.2vw,31px);margin:10px 0 4px}.products p{color:#deedf6;font-size:14px}.products .lead{grid-column:span 2;position:relative;min-height:250px}.lead img{position:absolute;inset:0;width:100%;height:100%;object-position:center 30%;filter:brightness(.62)}.lead div{position:absolute;bottom:17px;left:18px;right:12px}.lead div h3{font-size:clamp(35px,5vw,78px)}
+.field{min-height:clamp(420px,62vw,780px);align-items:end;background:var(--dark)}.field::after{background:linear-gradient(0deg,#111f2fd9,transparent 66%)}.brush{position:absolute;top:10%;left:12%;color:#d8eeffb0;font:800 italic clamp(75px,21vw,340px)/.8 var(--display);letter-spacing:-.1em;transform:rotate(-10deg) skewX(-14deg);mix-blend-mode:screen;pointer-events:none}.field .wrap{padding-block:85px 54px;position:relative}.field h2{max-width:11ch}.field .coords{margin-top:15px}
+footer{background:var(--dark);padding:28px 0 76px}footer p+p{margin-top:6px;color:#cfdfeb}.demo-bar{position:fixed;z-index:8;right:12px;bottom:12px;background:#edf6fc;color:#142535;border-radius:100px;padding:8px 13px;font-size:12px;font-weight:700;text-decoration:none}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.products .lead{grid-column:span 2}}
+@media(max-width:540px){.hero{min-height:630px;align-items:end}.hero-image{object-position:63% top}.hero::after{background:linear-gradient(0deg,#0d1d2d 4%,#0d1d2d89 60%,transparent 89%)}.hero .wrap{padding:160px 0 40px}.spec{display:none}.nav .wrap{padding-top:13px}.mark{font-size:30px}.nav-links{gap:14px}.nav-links a{font-size:13px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="mark" href="#main" aria-label="Rime Supply">RIME<span>®</span></a><nav class="nav-links" aria-label="Main"><a href="#collection">Collection</a><a href="#field">Field notes</a><a href="#visit">Visit</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <picture style="display:contents"><source media="(max-width:600px)" srcset="img/hero-mobile.webp"><img class="hero-image" src="img/hero.webp" alt="" width="1440" height="960" fetchpriority="high"></picture>
+  <div class="wrap"><p class="coords">Winter collection / 001</p><h1 id="hero-title">Collection<br>Arctic 01<sup>™</sup></h1><p>Insulated outerwear for windy ridgelines and subzero starts.</p><a class="cta" href="#collection"><span aria-hidden="true">↗</span> Shop the collection</a><div class="spec"><p>Featured: Arctic 01 parka</p><p>$289 · Glacier silver</p></div></div>
+</section>
+<section class="catalog wrap" id="collection" aria-labelledby="collection-title">
+  <div class="section-head"><h2 id="collection-title" data-split="lines">New collection</h2><p>Try on the range at our Bozeman shop. We’ll help you find a fit that works over your layers.</p></div>
+  <div class="filters" role="group" aria-label="Filter collection"><button type="button" data-filter="all" aria-pressed="true">All gear</button><button type="button" data-filter="outerwear" aria-pressed="false">Outerwear</button><button type="button" data-filter="layers" aria-pressed="false">Layers</button></div>
+  <p id="filter-status" class="sr-only" aria-live="polite"></p>
+  <div class="products">
+    <article class="lead" data-category="outerwear"><img src="img/look-08.webp" alt="" width="430" height="645" loading="lazy"><div><p class="category">Glacier silver</p><h3>Arctic 01</h3><p>Expedition parka · $289</p></div></article>
+    <article data-category="outerwear"><img src="img/look-01.webp" alt="" width="430" height="645" loading="lazy"><h3>Alpine Shell</h3><p>Bone white · $210</p></article>
+    <article data-category="outerwear"><img src="img/look-02.webp" alt="" width="430" height="645" loading="lazy"><h3>Glacier Down</h3><p>Metallic silver · $265</p></article>
+    <article data-category="outerwear"><img src="img/look-03.webp" alt="" width="430" height="645" loading="lazy"><h3>Night Traverse</h3><p>Carbon black · $239</p></article>
+    <article data-category="layers"><img src="img/look-04.webp" alt="" width="430" height="645" loading="lazy"><h3>Basalt Softshell</h3><p>Slate gray · $145</p></article>
+    <article data-category="outerwear"><img src="img/look-05.webp" alt="" width="430" height="645" loading="lazy"><h3>Cirque Suit</h3><p>Ice blue · $320</p></article>
+    <article data-category="layers"><img src="img/look-06.webp" alt="" width="430" height="645" loading="lazy"><h3>Ridge Midlayer</h3><p>Deep navy · $115</p></article>
+    <article data-category="layers"><img src="img/look-07.webp" alt="" width="430" height="645" loading="lazy"><h3>Drift Fleece</h3><p>Frost blue · $89</p></article>
+  </div>
+</section>
+<section class="field" id="field" aria-labelledby="field-title">
+  <img src="img/mountain.webp" alt="" width="1200" height="800" loading="lazy"><div class="brush" aria-hidden="true"><span data-parallax=".15">RIME</span></div>
+  <div class="wrap"><h2 id="field-title" data-reveal="up">Built for cold.<br>Made for height.</h2><p class="coords">Bridger Range / 45.8° N</p></div>
+</section>
+</main>
+<footer id="visit"><div class="wrap"><p><strong>Rime Supply · Bozeman, MT</strong> · Tue–Sat, 10am–6pm · Sun, 11am–4pm</p><p>Rime Supply is a fictional business. This website is a demo by Overture.</p></div></footer>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+<script>
+const filters = document.querySelector('.filters');
+const gear = [...document.querySelectorAll('[data-category]')];
+filters.addEventListener('click', ({target}) => {
+  const chosen = target.closest('[data-filter]');
+  if (!chosen) return;
+  filters.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button === chosen));
+  gear.forEach(item => item.hidden = chosen.dataset.filter !== 'all' && chosen.dataset.filter !== item.dataset.category);
+  document.querySelector('#filter-status').textContent = gear.filter(item => !item.hidden).length + ' products shown';
+  window.ScrollTrigger?.refresh();
+});
+</script>
+</body>
+</html>

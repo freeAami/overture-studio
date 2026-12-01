@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A fictional arcade and gaming lounge in Portland, Oregon.">
+<title>Continue Club — Demo by Overture</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<style>
+:root{--bg:#090a10;--paper:#f8f5ed;--red:#ff534a;--cyan:#5bf4ea;--display:"Anton",Impact,sans-serif}
+body{background:var(--bg);color:var(--paper);font:16px/1.55 "Archivo",sans-serif}a{text-underline-offset:4px}.wrap{width:min(1270px,calc(100% - 9vw));margin-inline:auto}
+.nav{position:absolute;inset:0 0 auto;z-index:2}.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #f9ebdd77}.brand{font:400 28px/.95 var(--display);text-transform:uppercase;text-decoration:none}.brand span{color:var(--cyan)}.nav nav{display:flex;gap:clamp(12px,3vw,40px);font-weight:740;font-size:14px}
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(590px,54vw,780px);background:#621d21}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;z-index:-3}.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#110d18ed,transparent 70%),linear-gradient(0deg,var(--bg),transparent 37%,#110d1866 68%,#100b13c7)}
+.hero .wrap{position:relative;padding:100px 0 50px}.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--cyan)}h1,h2{font:400 clamp(68px,10vw,153px)/.95 var(--display);text-transform:uppercase;letter-spacing:-.027em}h1{margin:12px 0 18px}.hero .lead{max-width:29ch}.primary{display:inline-flex;margin-top:17px;padding:11px 18px;color:#11131a;background:var(--cyan);font-weight:800;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 80%,94% 100%,0 100%)}.primary:focus-visible{outline-offset:-4px}.primary:hover{background:white}
+.hud{position:absolute;bottom:24px;right:0;width:min(260px,28vw);padding:15px 18px;transform:skew(-6deg);background:#11131be8;border-right:4px solid var(--red)}.hud p,.hud li{font-size:13px}.hud ul{display:grid;gap:4px;margin-top:7px}.hud li{display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid #ff574c}
+.cabinets{text-align:center;overflow:clip;padding:55px 0 38px}.cabinets h2,.visit h2{font-size:clamp(47px,7vw,98px)}.cabinets h2{margin:9px 0}.deck{width:min(1200px,100%);margin:auto;position:relative;isolation:isolate}.reel{display:flex;justify-content:center;gap:clamp(5px,1.4vw,19px);align-items:center;min-height:clamp(240px,36vw,495px);padding:50px 0;perspective:800px}.reel button{border:2px solid #626777;border-radius:12px;overflow:hidden;padding:0;width:clamp(50px,13vw,175px);min-width:0;flex:none;background:#222533;transform:translateY(calc(var(--abs,0) * 19px)) rotateY(calc(var(--pos,0) * -13deg)) rotateZ(calc(var(--pos,0) * 5deg)) scale(calc(1.16 - var(--abs,0) * .08));transition:transform .42s cubic-bezier(.2,.7,.2,1),border-color .25s;position:relative;z-index:calc(10 - var(--abs,0))}.reel button[aria-current=true]{border-color:var(--cyan)}.reel button[hidden]{display:none}.reel button:hover{border-color:var(--paper)}.reel img{width:100%;height:auto}.reel button:focus-visible{outline-color:var(--cyan)}
+.reel button:nth-child(1){--pos:-3;--abs:3}.reel button:nth-child(2){--pos:-2;--abs:2}.reel button:nth-child(3){--pos:-1;--abs:1}.reel button:nth-child(4){--pos:0;--abs:0}.reel button:nth-child(5){--pos:1;--abs:1}.reel button:nth-child(6){--pos:2;--abs:2}.reel button:nth-child(7){--pos:3;--abs:3}.reel button:nth-child(8),.reel button:nth-child(9){--pos:4;--abs:4}
+.controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:-10px}.controls button{border:1px solid var(--cyan);color:var(--cyan);background:transparent;width:43px;height:43px;font-size:20px}.controls button:hover{background:var(--cyan);color:#11131a}.game-name{min-width:min(180px,41vw);font:400 clamp(20px,2.6vw,31px)/1.1 var(--display);text-transform:uppercase}.game-caption{margin-top:12px;color:#d9d9e2}
+.visit{margin-top:40px;padding:46px 0 65px;border-block:1px solid #444759;background:radial-gradient(ellipse at 80% 140%,#31243d,transparent 70%)}.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}.visit p+p{margin-top:10px}.visit p{max-width:44ch}.visit h2 span{color:var(--red)}footer{padding:24px 0 72px;color:#e2dee8;font-size:14px}.demo-bar{position:fixed;z-index:5;right:12px;bottom:12px;background:var(--cyan);color:#11131a;border-radius:100px;padding:8px 13px;text-decoration:none;font-size:12px;font-weight:800}
+@media(max-width:600px){.hero{min-height:648px;align-items:end}.hero img{object-position:50% top}.hero::after{background:linear-gradient(0deg,var(--bg) 1%,#100d17a0 58%,#130d17ab 100%)}.hero .wrap{padding:130px 0 48px}.hud{display:none}.brand{font-size:24px}.nav nav{font-size:13px}.reel{min-height:200px;gap:5px}.reel button{width:clamp(40px,12vw,69px);border-radius:6px;transform:translateY(calc(var(--abs,0) * 11px)) rotateZ(calc(var(--pos,0) * 5deg)) scale(calc(1.15 - var(--abs,0) * .06))}.visit .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main"><span aria-hidden="true">▹</span> Continue Club</a><nav aria-label="Main"><a href="#games">Games</a><a href="#visit">Hours &amp; passes</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><picture style="display:contents"><source media="(max-width:600px)" srcset="img/hero-mobile.webp"><img src="img/hero.webp" alt="" width="1440" height="960" fetchpriority="high"></picture><div class="wrap"><p class="tag">Portland’s free-play arcade</p><h1 id="hero-title">Insert<br>yourself.</h1><p class="lead">Pick a cabinet, grab a friend, and play as much as you like on one door pass.</p><a href="#games" class="primary">Choose a game</a><aside class="hud"><p class="tag">Floor status</p><ul role="list"><li><span>Fighting</span><strong>8 cabinets</strong></li><li><span>Racing</span><strong>6 rigs</strong></li><li><span>Rhythm</span><strong>4 setups</strong></li></ul></aside></div></section>
+<section class="cabinets" id="games" aria-labelledby="game-title"><div class="wrap"><p class="tag">Cabinet select</p><h2 id="game-title" data-split="lines">Pick your game.</h2></div>
+  <div class="deck" role="group" aria-label="Game carousel">
+    <div class="reel">
+      <button type="button" data-game="Dual Voltage" data-caption="Two-player arena fighter" aria-label="Dual Voltage"><img src="img/tile-01.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Gravel Rally" data-caption="Time-trial rally racing" aria-label="Gravel Rally"><img src="img/tile-02.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Orbit Dispatch" data-caption="Retro space adventure" aria-label="Orbit Dispatch"><img src="img/tile-03.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Neon Turn" data-caption="Night-city racing" aria-label="Neon Turn" aria-current="true"><img src="img/tile-04.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Hill Run" data-caption="Downhill skate challenge" aria-label="Hill Run"><img src="img/tile-05.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Deep Signal" data-caption="Underwater exploration" aria-label="Deep Signal"><img src="img/tile-06.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Dusk Titan" data-caption="Monster-vs-city side-scroller" aria-label="Dusk Titan"><img src="img/tile-07.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Canopy Dash" data-caption="Jungle platformer" aria-label="Canopy Dash" hidden><img src="img/tile-08.webp" width="420" height="420" loading="lazy" alt=""></button>
+      <button type="button" data-game="Pulse Track" data-caption="Four-lane rhythm game" aria-label="Pulse Track" hidden><img src="img/tile-09.webp" width="420" height="420" loading="lazy" alt=""></button>
+    </div>
+    <div class="controls"><button type="button" aria-label="Previous game" data-step="-1">‹</button><p class="game-name" aria-live="polite">Neon Turn</p><button type="button" aria-label="Next game" data-step="1">›</button></div><p class="game-caption">Night-city racing</p>
+  </div>
+</section>
+<section class="visit" id="visit"><div class="wrap"><h2>Play <span>tonight.</span></h2><div><p><strong>Continue Club · Portland, OR</strong></p><p>Wed–Fri, 4–11pm · Sat–Sun, noon–11pm. Day passes are $15; ages 12 and under are $8 before 6pm.</p></div></div></section>
+</main>
+<footer class="wrap">Continue Club is a fictional business. This website is a demo by Overture.</footer>
+<a class="demo-bar" href="/#work">Demo by Overture · Get a site like this</a>
+<script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/SplitText.min.js"></script><script src="/vendor/lenis.min.js"></script><script src="/kit/motion.js"></script>
+<script>
+const deck = document.querySelector('.deck');
+const cabinets = [...deck.querySelectorAll('[data-game]')];
+let active = cabinets.findIndex(button => button.hasAttribute('aria-current'));
+function select(index) {
+  active = (index + cabinets.length) % cabinets.length;
+  cabinets.forEach((button, i) => {
+    const distance = (i - active + cabinets.length + 4) % cabinets.length - 4;
+    button.hidden = Math.abs(distance) > 3;
+    button.style.order = distance;
+    button.tabIndex = i === active ? 0 : -1;
+    button.style.setProperty('--pos', distance);
+    button.style.setProperty('--abs', Math.abs(distance));
+    if (i === active) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  deck.querySelector('.game-name').textContent = cabinets[active].dataset.game;
+  deck.querySelector('.game-caption').textContent = cabinets[active].dataset.caption;
+}
+select(active);
+deck.addEventListener('click', ({target}) => {
+  const control = target.closest('[data-game], [data-step]');
+  if (control) select(control.dataset.step ? active + Number(control.dataset.step) : cabinets.indexOf(control));
+});
+deck.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  select(active + (event.key === 'ArrowLeft' ? -1 : 1));
+  if (event.target.matches('[data-game]')) cabinets[active].focus();
+});
+</script>
+</body>
+</html>

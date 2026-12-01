@@ -8,7 +8,10 @@ from playwright.sync_api import sync_playwright
 BASE = "http://127.0.0.1:8765"
 PAGES = {
     "storefront": ("/", ".hero a"),
-    **{name: (f"/work/{name}/", ".hero a") for name in ("ironside", "lume", "keystone", "clearline", "forge", "harlow")},
+    **{name: (f"/work/{name}/", ".hero a") for name in (
+        "ironside", "lume", "keystone", "clearline", "forge", "harlow",
+        "outfitter", "travel", "planetarium", "arcade",
+    )},
     "thank-you": ("/thank-you.html", "main a"),
     "404": ("/404.html", "main a"),
 }
@@ -108,6 +111,23 @@ with sync_playwright() as playwright:
                     page.get_by_role("radio", name="Monthly").focus()
                     page.keyboard.press("ArrowRight")
                     assert page.locator(".price").all_text_contents() == ["$590", "$1,190"]
+                elif slug == "outfitter":
+                    layers = page.get_by_role("button", name="Layers")
+                    layers.focus()
+                    page.keyboard.press("Space")
+                    assert layers.get_attribute("aria-pressed") == "true"
+                    assert page.locator(".products article:visible").count() == 3
+                    assert page.get_by_text("3 products shown", exact=True).count() == 1
+                elif slug == "arcade":
+                    current = page.get_by_role("button", name="Neon Turn")
+                    current.focus()
+                    page.keyboard.press("ArrowRight")
+                    assert page.get_by_role("button", name="Hill Run").get_attribute("aria-current") == "true"
+                    assert page.locator(".game-name").text_content() == "Hill Run"
+                    assert page.locator(".reel button:focus").get_attribute("aria-label") == "Hill Run"
+                    page.get_by_role("button", name="Previous game").focus()
+                    page.keyboard.press("Enter")
+                    assert page.locator(".game-name").text_content() == "Neon Turn"
                 if motion == "reduce":
                     assert page.get_by_role("heading", level=1).is_visible()
                     assert not page.locator(".pin-spacer").count()
