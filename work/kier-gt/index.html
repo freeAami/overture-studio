@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Kier Motorworks — Concept car studio, a fictional demo by Overture Studio.">
+<title>Kier Motorworks — Concept car studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#110912;--ink:#fff7f9;--panel:#20131e;--accent:#f496bf;--on-accent:#331029;--display:"Anton",sans-serif;--weight:400}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{text-align:center;align-items:center}.hero .intro{margin-inline:auto}.hero h1{line-height:.82}.hero .wrap{padding-block:60px}.stage h2{font-style:italic}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero{align-items:start}.hero .wrap{padding-top:42px}.hero h1{color:#f78bb8;font-size:clamp(70px,15vw,220px)}.hero .hero-media{object-position:50% 66%}.hero.shade::after{background:linear-gradient(180deg,#100811 1%,#10081177 47%,transparent 82%)}.stage .visual{object-fit:contain;background:#000}.stage h2,.closing h2{color:#ffafd0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Kier Motorworks</a><nav aria-label="Main"><a href="#first">Vehicle views</a><a href="#second">Specifications</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero center shade"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">Concept 04 / Rose</p><h1>KIER GT</h1><p class="intro">A low-slung concept coupe designed around airflow and a light footprint.</p><a class="cta" href="#first">Vehicle views <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Vehicle views / 01</p><h2 data-split="lines">Designed close to the ground</h2><p class="copy">See the original sports coupe from the rear and in profile.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/rear-small.webp"><img class="visual crop" src="img/rear.webp" alt="Rear view of a pink concept coupe" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Rear three-quarter</h3><p>A broad diffuser, slim tail lamp and fixed wing.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/side-small.webp"><img class="visual crop" src="img/side.webp" alt="Side profile of the pink concept coupe" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Side elevation</h3><p>Short overhangs and a low shoulder line.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Specifications / 02</p><h2 data-split="lines">Concept specifications</h2><p class="copy">Fictional design targets: 1,260 kg curb weight, 405 hp, rear-wheel drive. This concept is not for sale.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Kier Motorworks</strong><p>Fictional concept car studio · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

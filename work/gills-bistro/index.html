@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Redfin Room — Japanese bistro, a fictional demo by Overture Studio.">
+<title>Redfin Room — Japanese bistro</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#eeeae5;--ink:#171311;--panel:#f4f0ec;--accent:#b42d26;--on-accent:#fff;--display:"Anton",sans-serif;--weight:400}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:center}.hero h1{text-transform:uppercase;line-height:.83}.hero .visual{transform:rotate(-2deg);aspect-ratio:1;object-fit:cover;border:5px solid var(--paper,#fff)}.stage .tiles{gap:12px}.stage article{border-block:3px solid currentColor; padding:11px}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero{min-height:425px;background:linear-gradient(105deg,#dc2f2a,#f0aaa2 42%,#eeeae5 43%)}.hero .visual{aspect-ratio:2.2;border:10px solid #eeeae5;transform:rotate(1deg)}.hero .intro{background:#f4f0ec;padding:6px}.stage .crop{aspect-ratio:1.4}.hero h1{font-size:clamp(60px,12vw,145px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Redfin Room</a><nav aria-label="Main"><a href="#first">Menu</a><a href="#second">Hours</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero zine"><div class="wrap"><div class="lead"><p class="tag">Japanese bistro / Dinner</p><h1>Redfin<br>Room</h1><p class="intro">Torched nigiri, lively small plates and six seats at the counter.</p><a class="cta" href="#first">Menu <span aria-hidden="true">↗</span></a></div><picture style="display:contents"><source media="(max-width:650px)" srcset="img/eyes-small.webp"><img class="visual" src="img/eyes.webp" alt="A playful flash portrait cropped to the eyes" width="1536" height="1024" fetchpriority="high" decoding="async"></picture></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Menu / 01</p><h2 data-split="lines">Sushi in the room</h2><p class="copy">A short menu that changes with what the kitchen can get that morning.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/sushi-small.webp"><img class="visual crop" src="img/sushi.webp" alt="Torched salmon nigiri with cucumber rolls" width="1024" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Sushi at the counter</h3><p>Torched salmon $9 · cucumber roll $7 · chef’s six-piece set $28.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/kitchen-small.webp"><img class="visual crop" src="img/kitchen.webp" alt="Black-and-white photograph of chefs at work" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>The open kitchen</h3><p>Come early for a counter seat. Last orders at 9:30 pm.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Hours / 02</p><h2 data-split="lines">Find the counter</h2><p class="copy">Sample dinner hours: Tuesday–Saturday, 5–10 pm. Walk-ins welcome for parties up to four.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Redfin Room</strong><p>Fictional japanese bistro · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>

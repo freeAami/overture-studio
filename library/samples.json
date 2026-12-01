@@ -34,5 +34,13 @@
   {"id":"soul-food","name":"Sunday Spoon","niche":"Soul food restaurant","group":"Food & beverage","genre":"Pop / color-blocked","tags":["Rose & leaf green"]},
   {"id":"icon-statues","name":"Aster Casts","niche":"Sculpture gallery","group":"Creative & portfolios","genre":"Luxury / gothic serif","tags":["Slate & silver"]},
   {"id":"void-sale","name":"Cutline Supply","niche":"Streetwear shop","group":"Fashion & retail","genre":"Brutalist / grunge","tags":["Acid lime & xerox black"]},
-  {"id":"friskey-sport","name":"Slipstream Sport","niche":"Performance sportswear","group":"Fashion & retail","genre":"Cinematic / immersive","tags":["Ice blue & slate"]}
+  {"id":"friskey-sport","name":"Slipstream Sport","niche":"Performance sportswear","group":"Fashion & retail","genre":"Cinematic / immersive","tags":["Ice blue & slate"]},
+  {"id":"streteat","name":"Grayform","niche":"Streetwear shop","group":"Fashion & retail","genre":"Brutalist / grunge","tags":["Grayscale & cherry"]},
+  {"id":"afterclash","name":"Sunspill Goods","niche":"Clothing and footwear","group":"Fashion & retail","genre":"Pop / color-blocked","tags":["Orange & cobalt"]},
+  {"id":"symbols-future","name":"Signal Specimens","niche":"Visual research studio","group":"Creative & portfolios","genre":"Cyberpunk / techwear","tags":["Violet & graphite"]},
+  {"id":"myrro","name":"Marrow Uniform","niche":"Minimal clothing shop","group":"Fashion & retail","genre":"Editorial / minimal","tags":["Ink & stone"]},
+  {"id":"kier-gt","name":"Kier Motorworks","niche":"Concept car studio","group":"Automotive","genre":"Cinematic / immersive","tags":["Black & rose"]},
+  {"id":"yoga-studio","name":"Halflight Yoga","niche":"Yoga studio","group":"Fitness & wellness","genre":"Luxury / gothic serif","tags":["Lavender & smoke"]},
+  {"id":"gills-bistro","name":"Redfin Room","niche":"Japanese bistro","group":"Food & beverage","genre":"Collage / zine","tags":["Red ink & newsprint"]},
+  {"id":"outloud","name":"Loudcut","niche":"Youth streetwear","group":"Fashion & retail","genre":"Pop / color-blocked","tags":["Fuchsia & varsity blue"]}
 ]

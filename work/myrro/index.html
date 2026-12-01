@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-no-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Marrow Uniform — Minimal clothing shop, a fictional demo by Overture Studio.">
+<title>Marrow Uniform — Minimal clothing shop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/fonts.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/work/pin-study.css">
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/kit/motion.js"></script>
+<style>
+:root{--base:#f0efeb;--ink:#151616;--panel:#e2e1dc;--accent:#171717;--on-accent:#fff;--display:"Anton",sans-serif;--weight:400}
+.hero h1{overflow-wrap:anywhere}.hero .intro{background:var(--intro-bg,transparent);padding:var(--intro-pad,0);border-radius:3px}.cta{max-width:100%}.stage .crop{object-fit:cover}.stage article:only-child{grid-column:1/-1}.closing .visual{max-height:520px;object-fit:contain} .hero .lead{position:relative}.hero .tag{font:bold 13px/1.4 monospace;letter-spacing:.16em;padding:7px 9px;border:1px solid currentColor;display:inline-block;margin-bottom:9px}
+.hero{min-height:clamp(560px,52vw,735px);text-align:center;align-items:start}.hero .wrap{height:100%;display:grid;align-items:start}.hero .lead{height:100%;display:flex;flex-direction:column;align-items:center}.hero h1{line-height:.74;margin-top:0}.hero .intro{margin-top:auto}.hero .hero-media{object-position:center}.stage .crop{aspect-ratio:2.2}
+@media(max-width:650px){.hero .wrap{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(51px,14vw,80px)}.hero .wrap{min-height:auto}.hero .visual{max-height:420px}.stage .tiles{grid-template-columns:1fr}.hero .lead{min-height:0}.hero.poster .wrap{padding-block:32px}}
+.hero .lead{justify-content:space-between}.hero .hero-media{object-position:center 40%}.hero h1{font-size:clamp(69px,20vw,292px);color:#131313}.hero .intro{background:#efefec;padding:7px}.stage article:first-child{grid-column:1/-1}.stage article:last-child{grid-column:1/-1}.stage article:last-child img{object-fit:contain}.hero .tag{background:#faf9f6}@media(max-width:650px){.hero .wrap{min-height:545px}.hero .lead{height:100%}.hero h1{font-size:clamp(60px,17vw,105px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#main">Marrow Uniform</a><nav aria-label="Main"><a href="#first">Shop the uniform</a><a href="#second">Fit guide</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero behind"><picture style="display:contents"><source media="(max-width:650px)" srcset="img/hero-small.webp"><img class="hero-media" src="img/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture><div class="wrap"><div class="lead"><p class="tag">The monochrome issue</p><h1>MARROW</h1><p class="intro">Form follows motion. Clothes that carry their shape on the move.</p><a class="cta" href="#first">Shop the uniform <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="panel block stage" id="first"><div class="wrap"><header class="head"><p class="label">Shop the uniform / 01</p><h2 data-split="lines">The night shift</h2><p class="copy">A concentrated run of bombers, hoodies, cargo trousers and carry pieces.</p></header><div class="tiles">
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/night-small.webp"><img class="visual crop" src="img/night.webp" alt="Two models seated in black on concrete" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>Night Shift / 01</h3><p>A small winter edit in matte black.</p></div></article>
+<article><picture style="display:contents"><source media="(max-width:650px)" srcset="img/products-small.webp"><img class="visual crop" src="img/products.webp" alt="Four monochrome clothing and carry pieces" width="1536" height="1024" loading="lazy" decoding="async"></picture><div class="caption"><h3>The uniform</h3><p>Bomber $128 · hoodie $72 · cargos $85 · sling $39.</p></div></article>
+</div></div></section>
+<section class="block closing" id="second"><div class="wrap"><p class="label">Fit guide / 02</p><h2 data-split="lines">Fit and size</h2><p class="copy">Try the usual size for a roomy fit. Sample fittings run Saturday, 11 am–5 pm.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>Marrow Uniform</strong><p>Fictional minimal clothing shop · Design sample by Overture Studio.</p></div></footer>
+<a class="demo-bar" href="/studio/#work">Overture demo <span aria-hidden="true">↗</span></a>
+</body>
+</html>
