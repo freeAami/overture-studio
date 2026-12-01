@@ -6,10 +6,13 @@
 <title>Ironside Barber Co. — Demo site by Overture</title>
 <meta name="description" content="Demo website for a fictional barbershop, designed and built by Overture.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314213D'/%3E%3Cpath d='M12 6h8v20h-8z' fill='%23ECE7DD'/%3E%3Cpath d='m12 12 8-5m-8 12 8-5m-8 12 8-5' stroke='%23C8102E' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/kit/fonts.css">
 <link rel="stylesheet" href="/kit/base.css">
 <style>
-:root{--bone:#ECE7DD;--navy:#14213D;--red:#C8102E;--steel:#6B7280;--paper:#F7F4EE;--disp:"Anton",Impact,sans-serif;--body:"Archivo",system-ui,sans-serif}
+:root{--bone:#ECE7DD;--navy:#14213D;--red:#C8102E;--steel:#525969;--paper:#F7F4EE;--disp:"Anton",Impact,sans-serif;--body:"Archivo",system-ui,sans-serif}
 body{background:var(--bone);color:var(--navy);font-family:var(--body);font-size:17px;line-height:1.55}
 .demo-bar{position:fixed;inset:auto 12px 12px auto;z-index:90;background:var(--navy);color:var(--bone);font-size:12.5px;padding:8px 12px;border-radius:99px;text-decoration:none}
 .demo-bar:hover{background:var(--red)}
@@ -24,6 +27,7 @@ header{position:absolute;inset:0 0 auto;z-index:20}
 .nav ul a:hover{color:var(--red)}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-stretch:95%;padding:16px 26px;border-radius:999px;border:0;letter-spacing:.01em}
 .btn:hover{background:var(--navy)}
+.btn:focus-visible{outline-color:var(--navy)}
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
 .btn.ghost:hover{background:var(--navy);color:var(--bone)}
 /* hero */
@@ -78,6 +82,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 .hours{list-style:none;margin:0;padding:0;font-size:18px}
 .hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35)}
 .visit .btn{background:var(--navy);margin-top:30px}.visit .btn:hover{background:#fff;color:var(--navy)}
+.visit .btn:focus-visible{outline-color:#fff}
 .visit address{font-style:normal;margin-top:28px;font-size:20px}
 footer{padding:40px 0;font-size:14px;color:var(--steel)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -138,7 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <cite data-reveal="fade">Sample review, fictional customer</cite>
 </div></section>
 <section class="visit" id="visit"><div class="wrap visit-grid">
-  <div><h2 class="h2" data-split="lines">Pull up<br>a chair</h2><address data-reveal="up">412 Grand Street, Brooklyn<br>(555) 014-2218</address><a class="btn" href="#" data-magnetic>Book online</a></div>
+  <div><h2 class="h2" data-split="lines">Pull up<br>a chair</h2><address data-reveal="up">412 Grand Street, Brooklyn<br>(718) 555-0148</address><a class="btn" href="tel:+17185550148" data-magnetic>Call to book</a></div>
   <ul class="hours" role="list" data-stagger="0.05"><li><span>Mon to Fri</span><span>8am to 8pm</span></li><li><span>Saturday</span><span>8am to 6pm</span></li><li><span>Sunday</span><span>10am to 4pm</span></li><li><span>Holidays</span><span>Check Instagram</span></li></ul>
 </div></section>
 </main>
