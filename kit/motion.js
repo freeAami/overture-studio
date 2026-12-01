@@ -21,13 +21,20 @@
    data-tilt="8"                    3D tilt toward pointer, value = max degrees
    data-spotlight                   sets --mx / --my CSS vars to pointer position inside element
    data-progress                    width scales with page scroll progress
+   data-scramble                    short text-only heading resolves once on entry
+   data-mask="up|left|right"        one-time image wipe after entering the viewport
+   data-perspective="10"            scroll-scrubbed rotation in degrees
+   data-cursor-trail                decorative pointer trail inside a clipped region
+   data-blob                        animate a decorative CSS shape
+   data-marquee-velocity            scroll-driven ticker (no unattended looping)
+   data-stack                       staggered depth for [data-stack-card] children
 */
 (function () {
   const root = document.documentElement;
   root.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(pointer: fine)').matches;
-  const hasGsap = typeof window.gsap !== 'undefined';
+  const hasGsap = window.gsap && window.ScrollTrigger;
   const queue = [];
   const Kit = (window.Kit = {
     reduce, fine, lenis: null,
@@ -38,7 +45,8 @@
   if (!hasGsap || reduce) { showAll(); Kit._booted = true; document.addEventListener('DOMContentLoaded', () => queue.forEach(f => { try { f(window.gsap, Kit); } catch (e) { console.error(e); } })); return; }
 
   const { gsap } = window;
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(window.SplitText);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const num = (v, d) => (v === undefined || v === '' || isNaN(parseFloat(v)) ? d : parseFloat(v));
   const st = (el, extra = {}) => ({ trigger: el, start: 'top 85%', once: true, ...extra });
@@ -62,6 +70,7 @@
   }
 
   function splits() {
+    if (!window.SplitText) return;
     $$('[data-split],[data-split-load]').forEach(el => {
       const type = el.dataset.split || el.dataset.splitLoad || 'lines';
       const onLoad = el.hasAttribute('data-split-load');
@@ -181,10 +190,105 @@
     $$('[data-progress]').forEach(el => gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: 'none', transformOrigin: 'left', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } }));
   }
 
+  function scramble() {
+    $$('[data-scramble]').forEach(el => {
+      if (el.children.length || !el.textContent.trim()) return;
+      const original = el.textContent;
+      const chars = Array.from(original);
+      if (chars.length > 70) return;
+      ScrollTrigger.create(st(el, { start: 'top 95%', onEnter() {
+        const ghost = document.createElement('span');
+        const wrap = document.createElement('span');
+        const label = document.createElement('span');
+        wrap.style.cssText = 'position:relative;display:inline-block';
+        ghost.style.cssText = 'position:absolute;inset:0;overflow:clip;pointer-events:none';
+        label.style.opacity = '0';
+        ghost.setAttribute('aria-hidden', 'true');
+        label.textContent = ghost.textContent = original;
+        wrap.append(label, ghost);
+        el.replaceChildren(wrap);
+        const frame = { progress: 0 };
+        const glyphs = 'ABCDEFGH0123456789+*';
+        gsap.to(frame, { progress: 1, duration: .64, ease: 'none', onUpdate() {
+          ghost.textContent = chars.map((char, i) => /\s/.test(char) || i < frame.progress * chars.length
+            ? char : glyphs[(i * 13 + Math.floor(frame.progress * 20) * 7) % glyphs.length]).join('');
+        }, onComplete() { el.textContent = original; } });
+      } }));
+    });
+  }
+
+  function showcase() {
+    const mask = {
+      up: 'inset(100% 0 0 0)', left: 'inset(0 100% 0 0)', right: 'inset(0 0 0 100%)'
+    };
+    $$('[data-mask]').forEach(el => ScrollTrigger.create(st(el, { start: 'top 94%', onEnter() {
+      gsap.fromTo(el, { clipPath: mask[el.dataset.mask] || mask.up },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: .76, ease: 'power3.out', clearProps: 'clipPath' });
+    } })));
+    $$('[data-perspective]').forEach(el => {
+      const angle = gsap.utils.clamp(-18, 18, num(el.dataset.perspective, 10));
+      const parent = el.parentElement.closest('picture')?.parentElement || el.parentElement;
+      gsap.fromTo(el, { transformPerspective: 1000, rotationX: angle, scale: .94 },
+        { rotationX: -angle, scale: 1, ease: 'none',
+          scrollTrigger: { trigger: parent, start: 'top bottom', end: 'bottom top', scrub: .35 } });
+    });
+    $$('[data-stack]').forEach(el => {
+      $$(':scope > [data-stack-card]', el).slice(0, 6).forEach((card, i) => {
+        gsap.fromTo(card, { y: Math.min(i * 24 + 20, 88), scale: .96 },
+          { y: 0, scale: 1, ease: 'none',
+            scrollTrigger: { trigger: card, start: 'top 98%', end: 'top 54%', scrub: .3 } });
+      });
+    });
+    $$('[data-blob][aria-hidden="true"]').forEach(el => {
+      const tween = gsap.fromTo(el, { borderRadius: '48% 52% 58% 42%', scale: .9 },
+        { borderRadius: '63% 37% 36% 64%', scale: 1, duration: 2,
+          ease: 'sine.inOut', repeat: 1, yoyo: true, paused: true });
+      ScrollTrigger.create(st(el, { onEnter: () => tween.play() }));
+    });
+    $$('[data-marquee-velocity]').forEach(el => {
+      const track = el.firstElementChild;
+      if (!track) return;
+      const shift = gsap.quickTo(track, 'x', { duration: .42, ease: 'power3.out' });
+      let settle;
+      ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onLeave: rest, onLeaveBack: rest,
+        onUpdate(self) {
+          if (!self.isActive) return;
+          shift(gsap.utils.clamp(-100, 100, self.getVelocity() / -24));
+          clearTimeout(settle);
+          settle = setTimeout(rest, 90);
+        } });
+      function rest() { shift(0); }
+    });
+  }
+
+  function trails() {
+    if (!fine) return;
+    $$('[data-cursor-trail]').forEach(el => {
+      let index = 0, previous = 0;
+      const dots = [];
+      el.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || e.timeStamp - previous < 42) return;
+        previous = e.timeStamp;
+        const rect = el.getBoundingClientRect();
+        const i = index++ % 7;
+        if (!dots[i]) {
+          const dot = document.createElement('span');
+          dot.setAttribute('aria-hidden', 'true');
+          dot.style.cssText = 'position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--trail-color,currentColor);pointer-events:none;z-index:2';
+          dots[i] = dot;
+          el.append(dot);
+        }
+        gsap.fromTo(dots[i], { x: e.clientX - rect.left - 5, y: e.clientY - rect.top - 5, scale: 1, opacity: .65 },
+          { y: '+=14', scale: .2, opacity: 0, duration: .35, overwrite: true });
+      });
+    });
+  }
+
   function boot() {
     smooth();
     const run = () => {
       splits(); reveals(); parallax(); marquees(); counters(); draws(); skew(); horizontal(); pointer(); progress();
+      scramble(); showcase(); trails();
       Kit._booted = true;
       queue.forEach(f => { try { f(gsap, Kit); } catch (e) { console.error(e); } });
       root.classList.add('kit-ready');

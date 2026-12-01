@@ -47,6 +47,25 @@ with sync_playwright() as playwright:
             genres.get_by_role("button", name="All genres").click()
             expect(places).to_have_attribute("aria-pressed", "true")
             business.get_by_role("button", name="All business types").click()
+            motion_group = page.get_by_role("group", name="Motion", exact=True)
+            assert motion_group.get_by_role("button").count() == 1 + len({effect for s in SAMPLES for effect in s.get("motion", [])})
+            mask = motion_group.get_by_role("button", name="Masked image reveal")
+            mask.click()
+            assert set(cards.evaluate_all("links => links.map(link => link.dataset.sample)")) == {
+                s["id"] for s in SAMPLES if "Masked image reveal" in s.get("motion", [])}
+            business.get_by_role("button", name="Creative & portfolios").click()
+            genres.get_by_role("button", name="Cinematic / immersive").click()
+            expect(mask).to_have_attribute("aria-pressed", "true")
+            expect(cards.locator(".tags").first).to_contain_text("Masked image reveal")
+            assert cards.evaluate_all("links => links.map(link => link.dataset.sample)") == [
+                s["id"] for s in SAMPLES if s["group"] == "Creative & portfolios" and
+                s["genre"] == "Cinematic / immersive" and "Masked image reveal" in s.get("motion", [])]
+            motion_group.get_by_role("button", name="All motion effects").click()
+            search.fill("masked image reveal")
+            expect(cards.locator(".tags").first).to_contain_text("Masked image reveal")
+            search.fill("")
+            genres.get_by_role("button", name="All genres").click()
+            business.get_by_role("button", name="All business types").click()
             sequence = cards.evaluate_all("links => links.map(link => link.dataset.sample)")
             card = cards.first
             card.focus()

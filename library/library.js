@@ -12,7 +12,8 @@ const title = dialog.querySelector('h2');
 const widths = [...dialog.querySelectorAll('[data-width]')];
 let samples = [];
 let visible = [];
-const selected = {group: '', genre: ''};
+const selected = {group: '', genre: '', motion: ''};
+const allLabels = {group: 'All business types', genre: 'All genres', motion: 'All motion effects'};
 const facets = {
   group: ['Animals & pets', 'Automotive', 'Beauty & personal care', 'Creative & portfolios',
     'Culture & science', 'Fashion & retail', 'Fitness & wellness', 'Food & beverage',
@@ -51,7 +52,7 @@ function card(sample, index, grouped) {
   thumb.append(img);
   const meta = element('div', 'card-meta');
   const tags = element('p', 'tags');
-  tags.append(...[sample.genre, ...sample.tags].map(tag => element('span', '', tag)));
+  tags.append(...[sample.genre, ...sample.tags, ...(sample.motion || [])].map(tag => element('span', '', tag)));
   const arrow = element('span', 'arrow', '↗');
   arrow.setAttribute('aria-hidden', 'true');
   meta.append(element('p', 'niche', sample.niche), element(grouped ? 'h3' : 'h2', '', sample.name), tags, arrow);
@@ -63,8 +64,9 @@ function card(sample, index, grouped) {
 function render() {
   const terms = search.value.trim().toLowerCase().split(/\s+/);
   const matches = samples.filter(sample =>
-    Object.entries(selected).every(([key, value]) => !value || sample[key] === value) &&
-    terms.every(term => [sample.name, sample.niche, sample.group, sample.genre, ...sample.tags].join(' ').toLowerCase().includes(term)));
+    Object.entries(selected).every(([key, value]) => !value ||
+      (key === 'motion' ? sample.motion?.includes(value) : sample[key] === value)) &&
+    terms.every(term => [sample.name, sample.niche, sample.group, sample.genre, ...sample.tags, ...(sample.motion || [])].join(' ').toLowerCase().includes(term)));
   const grouped = !selected.genre;
   const sections = grouped
     ? facets.genre.map(genre => [genre, matches.filter(sample => sample.genre === genre)]).filter(([, items]) => items.length)
@@ -200,10 +202,11 @@ try {
   const response = await fetch('/library/samples.json');
   if (!response.ok) throw new Error('Could not load the library');
   samples = await response.json();
+  facets.motion = [...new Set(samples.flatMap(sample => sample.motion || []))].sort();
   for (const filter of filters) {
     const facet = filter.dataset.facet;
     for (const value of ['', ...facets[facet]]) {
-      const button = element('button', '', value || (facet === 'group' ? 'All business types' : 'All genres'));
+      const button = element('button', '', value || allLabels[facet]);
       button.type = 'button';
       button.dataset.value = value;
       button.setAttribute('aria-pressed', !value);
